@@ -692,7 +692,7 @@ function seasonWintraderFlow(report) {
 
 async function wintraders() {
   const anchor = Date.parse('2026-10-05T05:00:00Z'), span = 28 * 86400000, current = Math.floor((Date.now() - anchor) / span);
-  const repo = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'somebody-is-too-good/coc-leaderboard'}`;
+  const repo = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'somebody-is-too-good-2/coc-leaderboard'}`;
   const keys = [current, current - 1].filter((n) => n >= 0).map((n) => new Date(anchor + n * span).toISOString().slice(0, 10));
   const available = new Set();
   const outDirForReports = path.join(outDir, 'wintraders');
@@ -778,7 +778,7 @@ async function wintraders() {
 
 async function season() {
   const anchor = Date.parse('2026-10-05T05:00:00Z'), span = 28 * 86400000, current = Math.floor((Date.now() - anchor) / span);
-  const repo = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'somebody-is-too-good/coc-leaderboard'}`;
+  const repo = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'somebody-is-too-good-2/coc-leaderboard'}`;
   for (const n of [current, current - 1]) {
     const key = new Date(anchor + n * span).toISOString().slice(0, 10), url = `${repo}/archive-s${key}/season.json.gz`;
     const raw = await fetchRemoteJson(url, true);
@@ -838,7 +838,7 @@ async function season() {
 
 async function townhall() {
   const ranked = path.join(rankedDir, 'ranked'), current = readJson(path.join(ranked, 'current.json'));
-  const base = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'somebody-is-too-good/coc-leaderboard'}`;
+  const base = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'somebody-is-too-good-2/coc-leaderboard'}`;
   const now = Date.now(), currStart = Date.parse(current.start), currLen = Date.parse(current.end) - currStart;
   for (const th19 of [false, true]) {
     const max = th19 ? 19 : 17, rkn = max - 7 + 1, context = makeContext(['armyids.js', 'army.js', 'legend.js', 'stats.js', 'townhall.js'], th19);

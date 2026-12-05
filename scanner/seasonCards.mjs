@@ -20,7 +20,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import vm from 'node:vm';
 
-const REPO = process.env.GITHUB_REPOSITORY || 'somebody-is-too-good/coc-leaderboard';
+const REPO = process.env.GITHUB_REPOSITORY || 'somebody-is-too-good-2/coc-leaderboard';
 const RAW = process.env.RAW_BASE || `https://raw.githubusercontent.com/${REPO}`; // RAW_BASE only for local testing
 const OUT = process.env.OUT_DIR || 'cards-out';
 const SEASON_ANCHOR = Date.parse('2026-10-05T05:00:00Z'); // keep in sync with legend.js CONFIG and scanner/archive.mjs
