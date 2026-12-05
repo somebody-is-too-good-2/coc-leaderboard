@@ -1,12 +1,12 @@
 // Shared helpers for index.html and player.html
 const BUILD = 'build 16 (season page)';
 const CONFIG = {
-  DATA_URL: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/data',
-  REPO_RAW: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard', // season data lives on branches archive-sYYYY-MM-DD/season.json.gz
+  DATA_URL: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/data',
+  REPO_RAW: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard', // season data lives on branches archive-sYYYY-MM-DD/season.json.gz
   COMPUTED_URL: {
-    daily: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/computed-daily',
-    season: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/computed-season',
-    townhall: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/computed-townhall',
+    daily: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/computed-daily',
+    season: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/computed-season',
+    townhall: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/computed-townhall',
   },
   SEASON_ANCHOR: '2026-10-05T05:00:00Z', SEASON_DAYS: 28, // keep in sync with scanner/archive.mjs
   API: '/api', // Pages Function -> RoyaleAPI proxy (see functions/api). Only used when a player is opened.
