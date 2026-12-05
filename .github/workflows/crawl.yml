@@ -1,0 +1,51 @@
+name: crawl-legend-board
+on:
+  schedule:
+    - cron: '0,30 0-3,5-23 * * *'   # every 30 min, except hour 04 (quiet window before the 05:00 UTC reset)
+    - cron: '0,58 4 * * *'          # 04:00, then the end-of-day crawl at 04:58 (nothing between 04:30 and 04:58)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: auto | refresh | discover | restart-dictionary
+        default: auto
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Restore previous data (orphan 'data' branch)
+        run: |
+          URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git clone --depth 1 --branch data "$URL" data-out || { mkdir data-out; git -C data-out init -q -b data; git -C data-out remote add origin "$URL"; }
+      - name: Crawl
+        env:
+          COC_API_KEY: ${{ secrets.COC_API_KEY }}
+          MODE: ${{ inputs.mode || 'refresh' }}   # scheduled runs stay 'refresh'; manual runs honor the dispatch input
+        run: node scanner/crawl.mjs
+      - name: Battlelogs (live + daily 05:00 UTC copy)
+        continue-on-error: true   # never block publishing the leaderboard
+        timeout-minutes: 25
+        env:
+          COC_API_KEY: ${{ secrets.COC_API_KEY }}
+          BATTLELOG_KEEP_DAYS: 3  # only a few finished days stay on the data branch; the rest live in archive-s* branches
+        run: node scanner/battlelogs.mjs
+      - name: Archive finished days (one branch per season, keeps current + previous)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scanner/archive.mjs
+      - name: Publish (single-commit branch so history never grows)
+        working-directory: data-out
+        run: |
+          git config user.name "crawler"; git config user.email "crawler@users.noreply.github.com"
+          git checkout --orphan fresh
+          git add -A
+          git commit -q -m "snapshot $(date -u +%FT%TZ)"
+          git push -f origin fresh:data

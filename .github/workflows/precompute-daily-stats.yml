@@ -1,0 +1,50 @@
+name: precompute-daily-stats
+on:
+  workflow_run:
+    workflows: ["crawl-legend-board", "sync-site-sources"]
+    types: [completed]
+  schedule:
+    - cron: "12 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: precompute-daily-stats
+  cancel-in-progress: false
+jobs:
+  compute:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch live website source and sync local copies
+        run: node scripts/sync-site-sources.mjs . site-source
+      - name: Restore computed results
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone --depth 1 --branch computed-daily "$URL" out || { mkdir out; git -C out init -q -b computed-daily; git -C out remote add origin "$URL"; }
+      - name: Apply squad fix (squads count as their real troops)
+        run: node scripts/apply-squad-fix.mjs site-source
+      - name: Apply LaLo family fix (balloon-heavy armies are one family)
+        run: node scripts/apply-lalo-fix.mjs site-source
+      - name: Compute daily stats
+        run: node site-compute/precompute-site-stats.mjs --mode daily --data data --site site-source --out out
+      - name: Publish computed results (single commit so history never grows)
+        working-directory: out
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan fresh
+          git add -A
+          git commit -q -m "daily stats $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin fresh:computed-daily
