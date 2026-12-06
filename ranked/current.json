@@ -1,0 +1,42 @@
+{
+ "weekKey": "2026-11-30",
+ "start": "2026-11-30T17:00:00.000Z",
+ "end": "2026-12-06T05:00:00.000Z",
+ "updatedAt": "2026-12-06T17:58:06.961Z",
+ "mode": "trophies",
+ "tagsInSeed": 80879,
+ "crawledThisRun": 4050,
+ "failedThisRun": 0,
+ "logsDueAtStart": 38834,
+ "groupsDueAtStart": 32931,
+ "groupsNeverFetchedAtStart": 1,
+ "profilesDueAtStart": 30549,
+ "incompleteAtStart": 75,
+ "incompleteLeft": 38,
+ "apiErrors": {
+  "players:520": 3,
+  "players:525": 5,
+  "leaguegroup:520": 4
+ },
+ "apiErrorSamples": {
+  "players:520": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/\",\"title\":\"Error 520: Web server is returning an unknown error\",\"status\":520,\"detail\":\"The origin web server sent a response that Cloudflare could not parse. This may indicate the ori",
+  "players:525": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/\",\"title\":\"Error 525: SSL handshake failed\",\"status\":525,\"detail\":\"The SSL/TLS handshake between Cloudflare and the origin server failed. The origin's SSL configuration is not compati",
+  "leaguegroup:520": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/\",\"title\":\"Error 520: Web server is returning an unknown error\",\"status\":520,\"detail\":\"The origin web server sent a response that Cloudflare could not parse. This may indicate the ori"
+ },
+ "gapsThisRun": 0,
+ "groupsThisRun": 9720,
+ "groupMembersUpdated": 12496,
+ "profilesThisRun": 2392,
+ "callsUsed": 16200,
+ "callBudget": 16200,
+ "playersTracked": 80879,
+ "playersWithBattles": 53527,
+ "playersWithLeague": 80841,
+ "playersWithGroupData": 53587,
+ "battles": 1206405,
+ "battleTypesSeen": {
+  "homevillage": 88155,
+  "legend": 106517,
+  "ranked": 3080
+ }
+}
