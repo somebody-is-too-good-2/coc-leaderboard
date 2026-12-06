@@ -1,0 +1,221 @@
+{
+ "schema": 2,
+ "layout": {
+  "width": 1920,
+  "height": 1080
+ },
+ "date": "2026-12-04",
+ "archiveDate": "2026-12-05",
+ "players": 12084,
+ "attacks": 93034,
+ "defenses": 93070,
+ "perfectDays": 15,
+ "zeroStarDefenses": 273,
+ "tripleRate": 0.2596900058043296,
+ "shielded": 2756,
+ "records": [
+  {
+   "label": "MOST NET GAIN",
+   "value": "+154",
+   "name": "TÄM ‏๛ Kamal",
+   "tag": "PQ2QC9G9U",
+   "tied": 0
+  },
+  {
+   "label": "FASTEST TRIPLE",
+   "value": "1:09",
+   "name": "Fragin11",
+   "tag": "Q2VQUJ2",
+   "tied": 0
+  },
+  {
+   "label": "BEST DEFENSE",
+   "value": "−130",
+   "name": "Prince",
+   "tag": "Q2QUG898G",
+   "tied": 0
+  },
+  {
+   "label": "MOST 0★ DEFENSES",
+   "value": "2×0★",
+   "name": "이듀영",
+   "tag": "20QQUQUYR",
+   "tied": 1
+  },
+  {
+   "label": "BIGGEST CLIMBER",
+   "value": "▲ 9,912",
+   "name": "Barloo™",
+   "tag": "8CUQJ0QQP",
+   "tied": 0
+  },
+  {
+   "label": "GIANT KILLER",
+   "value": "+3,913",
+   "name": "k3nNy",
+   "tag": "QL2QP8QL",
+   "tied": 0
+  },
+  {
+   "label": "LOWEST OFFENSE",
+   "value": "+64",
+   "name": "ISRAELito",
+   "tag": "JGVL0LVP",
+   "tied": 0
+  },
+  {
+   "label": "GOLDEN HOUR",
+   "value": "03:00 UTC"
+  }
+ ],
+ "trending": [
+  {
+   "label": "Super Yeti Revive",
+   "code": "h0p8e8_14-1p9e39_48-2p7e19_24-7p4e59_60i1x26-1x64-1x147d1x5-1x9-2x120u3x1-1x6-1x23-1x28-1x58-1x75-2x82-1x97-8x147s1x17-5x98",
+   "usage": 6.17,
+   "deltaPts": 0.76,
+   "tripleRate": 27.5,
+   "attacks": 5735
+  },
+  {
+   "label": "Ice Block Revenge Deck + LaLo",
+   "code": "h2m1p16e4_5-4p4e6_13-6p17e43_49-7p11e52_60i1x8-1x76d1x70-1x98u4x1-1x6-4x10-2x23-4x63-2x76-1x188-11x199s1x0-2x5-1x9-1x10-1x11-3x109-2x120",
+   "usage": 6.49,
+   "deltaPts": 0.57,
+   "tripleRate": 32.6,
+   "attacks": 6029
+  },
+  {
+   "label": "Queen Charge + Electro Titan Smash",
+   "code": "h0p8e14_32-1p11e16_48-2p7e4_19-7p4e59_60i1x57-2x109d1x53-1x98u1x0-4x1-1x6-1x10-2x28-1x58-1x97-1x188-1x203-5x204s2x2-3x5-1x9-2x35-1x120",
+   "usage": 1.58,
+   "deltaPts": 0.46,
+   "tripleRate": 29.1,
+   "attacks": 1470
+  }
+ ],
+ "squads": {
+  "anyUsage": 46.42,
+  "anyTripleRate": 30.8,
+  "noSquadTripleRate": 21.9,
+  "top": [
+   {
+    "id": 199,
+    "name": "Balloon Squad",
+    "usage": 29.72,
+    "deltaPts": 0.15,
+    "tripleRate": 33.1,
+    "attacks": 27620
+   },
+   {
+    "id": 203,
+    "name": "Healer Squad",
+    "usage": 8.49,
+    "deltaPts": 1.67,
+    "tripleRate": 27.5,
+    "attacks": 7892
+   },
+   {
+    "id": 197,
+    "name": "Wall Breaker Squad",
+    "usage": 6.25,
+    "deltaPts": 1.12,
+    "tripleRate": 25.8,
+    "attacks": 5806
+   },
+   {
+    "id": 204,
+    "name": "P.E.K.K.A Titan Squad",
+    "usage": 5.17,
+    "deltaPts": 2.07,
+    "tripleRate": 30.7,
+    "attacks": 4805
+   },
+   {
+    "id": 198,
+    "name": "Minion Squad",
+    "usage": 3.53,
+    "deltaPts": -0.11,
+    "tripleRate": 32.1,
+    "attacks": 3284
+   }
+  ]
+ },
+ "equipment": [
+  {
+   "name": "Action Figure",
+   "hero": "Archer Queen",
+   "usage": 86.24,
+   "deltaPts": 0.05,
+   "tripleRate": 25.56,
+   "attacks": 80149
+  },
+  {
+   "name": "Eternal Tome",
+   "hero": "Grand Warden",
+   "usage": 77.18,
+   "deltaPts": -0.1,
+   "tripleRate": 25.98,
+   "attacks": 71726
+  },
+  {
+   "name": "Spiky Ball",
+   "hero": "Barbarian King",
+   "usage": 55.14,
+   "deltaPts": 0.54,
+   "tripleRate": 23.9,
+   "attacks": 51246
+  },
+  {
+   "name": "Revenge Deck",
+   "hero": "Dragon Duke",
+   "usage": 54.38,
+   "deltaPts": 2.49,
+   "tripleRate": 26.59,
+   "attacks": 50539
+  },
+  {
+   "name": "Electro Fangs",
+   "hero": "Dragon Duke",
+   "usage": 46.56,
+   "deltaPts": 2.15,
+   "tripleRate": 26.66,
+   "attacks": 43274
+  },
+  {
+   "name": "Giant Arrow",
+   "hero": "Archer Queen",
+   "usage": 46.42,
+   "deltaPts": -0.53,
+   "tripleRate": 26.9,
+   "attacks": 43140
+  }
+ ],
+ "army": {
+  "name": "Backpack Arrow Combo + LaLo",
+  "players": 3464,
+  "attacks": 26771,
+  "tripleRate": 0.3371185237757275,
+  "avgStars": 2.195547420716447,
+  "code": "h1p9e48_17-2m1p16e4_5-6p17e35_43-7p4e59_53i1x8-1x76d4x11u1x76-3x63-4x10-3x1-16x199-1x188s3x5-1x9-3x10-1x70-2x120"
+ },
+ "mostUsed": {
+  "name": "Super Bowler Smash",
+  "players": 4086,
+  "share": 0.3473898996769257
+ },
+ "extrasReady": true,
+ "meta": {
+  "schema": 2,
+  "archiveDate": "2026-12-05",
+  "archiveFinal": true,
+  "sourceGeneratedAt": 1796479740976,
+  "extras": true,
+  "renderedAt": "2026-12-06T05:06:07+00:00",
+  "png": "2026-12-05.png",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}
