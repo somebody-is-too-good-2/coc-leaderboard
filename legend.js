@@ -1,12 +1,12 @@
 // Shared helpers for index.html and player.html
 const BUILD = 'build 16 (season page)';
 const CONFIG = {
-  DATA_URL: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/data',
-  REPO_RAW: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard', // season data lives on branches archive-sYYYY-MM-DD/season.json.gz
+  DATA_URL: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/data',
+  REPO_RAW: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard', // season data lives on branches archive-sYYYY-MM-DD/season.json.gz
   COMPUTED_URL: {
-    daily: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/computed-daily',
-    season: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/computed-season',
-    townhall: 'https://raw.githubusercontent.com/somebody-is-too-good/coc-leaderboard/computed-townhall',
+    daily: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/computed-daily',
+    season: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/computed-season',
+    townhall: 'https://raw.githubusercontent.com/somebody-is-too-good-2/coc-leaderboard/computed-townhall',
   },
   SEASON_ANCHOR: '2026-10-05T05:00:00Z', SEASON_DAYS: 28, // keep in sync with scanner/archive.mjs
   API: '/api', // Pages Function -> RoyaleAPI proxy (see functions/api). Only used when a player is opened.
@@ -34,12 +34,12 @@ const isTag = (s) => /^#?[0289PYLQGRJCUV]{3,15}$/i.test(s.trim());
 
 async function getJson(name) {
   const r = await fetch(`${CONFIG.DATA_URL}/${name}?t=${Date.now()}`);
-  if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+  if (!r.ok) { if (r.status === 404) throw new Error("File doesn't exist"); throw new Error(`Couldn't load file (HTTP ${r.status})`); }
   return r.json();
 }
 async function getGz(name, bust) {
   const r = await fetch(`${CONFIG.DATA_URL}/${name}${bust ? `?t=${Date.now()}` : ''}`);
-  if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+  if (!r.ok) { if (r.status === 404) throw new Error("File doesn't exist"); throw new Error(`Couldn't load file (HTTP ${r.status})`); }
   return JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
 }
 function reviveComputed(v) {
@@ -54,7 +54,7 @@ async function getComputed(kind, path) {
   const base = CONFIG.COMPUTED_URL[kind];
   if (!base) throw new Error(`Unknown computed stats set: ${kind}`);
   const r = await fetch(`${base}/${path}?t=${Date.now()}`);
-  if (!r.ok) throw new Error(`Precomputed ${kind} stats unavailable (${r.status})`);
+  if (!r.ok) { if (r.status === 404) throw new Error("File doesn't exist"); throw new Error(`Couldn't load file (HTTP ${r.status})`); }
   const raw = JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text());
   return reviveComputed(raw);
 }
