@@ -94,6 +94,8 @@ function makeContext(files, th19 = false) {
   // The site's armyids.js (synced from the live site) has no entry for equipment id 61 yet (Minion Prince's Portal Pendant), so decoded
   // armies would name it "#61". Fill the gap here; once the live site adds the id this does nothing.
   vm.runInContext("(function () { const eq = ARMY_IDS && ARMY_IDS.equip; if (eq && !eq[61]) eq[61] = ['Portal Pendant', 'equipment/portal_pendant.webp']; })();", context);
+  // Barbarian King's Blizzard Axe (released 2026-12-10, share-code equipment id 63; it decoded as "#63"). Once the live site knows the id this does nothing.
+  vm.runInContext("(function () { const BLIZZARD_AXE_ID = 63; const eq = ARMY_IDS && ARMY_IDS.equip; if (eq && !eq[BLIZZARD_AXE_ID]) eq[BLIZZARD_AXE_ID] = ['Blizzard Axe', 'equipment/blizzard_axe.webp']; })();", context);
   return context;
 }
 async function call(context, expression, input) {
@@ -552,7 +554,20 @@ function precomputeEquipmentTrend(dayRows) {
     name: x.name, hero: x.hero, uses: x.uses, triples: x.triples, usageRate: pct(x.uses, total), tripleRate: x.uses ? pct(x.triples, x.uses) : null,
     daily: x.daily.map((v, i) => ({ uses: v.uses, triples: v.triples, usageRate: pct(v.uses, coded[i]), tripleRate: v.uses ? pct(v.triples, v.uses) : null })),
   }));
-  return { schema: 2, perHero: EQUIPMENT_PER_HERO, dates, codedAttacks: coded, codedAttackTotal: total, equipment };
+  // Blizzard Axe vs no Blizzard Axe: attacks with a known army that carried the axe vs the rest (same coded-attack base as the rest of this file).
+  const AXE_NAME = 'Blizzard Axe', rate = (a, b) => (b ? +(100 * a / b).toFixed(2) : null);
+  const axeDaily = dayRows.map((d) => {
+    const e = (d.equipment || {})[AXE_NAME] || { uses: 0, triples: 0 }, n = d.codedAttacks || 0, t = d.codedTriples || 0;
+    const withN = Math.min(n, e.uses || 0), withT = Math.min(t, e.triples || 0), woN = Math.max(0, n - withN), woT = Math.max(0, t - withT);
+    return { withUses: withN, withTriples: withT, withoutUses: woN, withoutTriples: woT, usageRate: rate(withN, n), withTripleRate: rate(withT, withN), withoutTripleRate: rate(woT, woN) };
+  });
+  const axeSum = (k) => axeDaily.reduce((a, d) => a + d[k], 0);
+  const axeTotals = { withUses: axeSum('withUses'), withTriples: axeSum('withTriples'), withoutUses: axeSum('withoutUses'), withoutTriples: axeSum('withoutTriples') };
+  const axeSplit = {
+    name: AXE_NAME, hero: 'Barbarian King', dates, daily: axeDaily,
+    total: { ...axeTotals, usageRate: rate(axeTotals.withUses, axeTotals.withUses + axeTotals.withoutUses), withTripleRate: rate(axeTotals.withTriples, axeTotals.withUses), withoutTripleRate: rate(axeTotals.withoutTriples, axeTotals.withoutUses) },
+  };
+  return { schema: 2, perHero: EQUIPMENT_PER_HERO, dates, codedAttacks: coded, codedAttackTotal: total, equipment, axeSplit };
 }
 
 async function daily() {
