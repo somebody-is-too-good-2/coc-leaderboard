@@ -548,7 +548,7 @@ function precomputeEquipmentTrend(dayRows) {
   const perHero = new Map();
   for (const x of [...map.values()].sort((a, b) => b.uses - a.uses)) {
     const hero = x.hero || 'Other', list = perHero.get(hero) || perHero.set(hero, []).get(hero);
-    if (list.length < EQUIPMENT_PER_HERO) list.push(x);
+    if (list.length < EQUIPMENT_PER_HERO || x.name === 'Blizzard Axe') list.push(x);
   }
   const equipment = [...perHero.values()].flat().sort((a, b) => b.uses - a.uses).map((x) => ({
     name: x.name, hero: x.hero, uses: x.uses, triples: x.triples, usageRate: pct(x.uses, total), tripleRate: x.uses ? pct(x.triples, x.uses) : null,
@@ -820,7 +820,18 @@ async function season() {
     }
     if (!dayRows.length) throw new Error(`No saved battlelog days found for season ${key}.`);
     S.armyTrend = precomputeArmyTrend(dayRows, vm.runInContext('({ infoOf, OPENER_PARTS })', context));
-    const equipmentTrend = precomputeEquipmentTrend(dayRows);
+    // LIVE_EQUIP_ROW: the Legend Day in progress counts for the equipment trend only (a new piece appears the day it is released).
+    const equipRows = [...dayRows];
+    try {
+      const liveFile = path.join(dataDir, 'battlelogs', 'live.json.gz');
+      if (exists(liveFile)) {
+        const live = readGz(liveFile), liveDate = new Date(Date.parse(live.dayEnd)).toISOString().slice(0, 10);
+        if (Number.isFinite(Date.parse(live.dayEnd)) && !equipRows.some((d) => d.date === liveDate) && liveDate > equipRows.at(-1).date) {
+          equipRows.push(await call(context, '__summarizeArmyDay(__input.date, __input.players)', { date: liveDate, players: live.players || {} }));
+        }
+      }
+    } catch (e) { console.warn('[precompute:season] live equipment day skipped:', e.message); }
+    const equipmentTrend = precomputeEquipmentTrend(equipRows);
     const popularArmies = precomputeStrategyTrend(dayRows);
     const squadTrend = precomputeSquadTrend(dayRows);
     console.log(`[precompute:season] ${key}: squads in ${squadTrend.any.attacks.reduce((a, b) => a + b, 0)} of ${dayRows.reduce((a, d) => a + (d.codedAttacks || 0), 0)} coded attacks, ${squadTrend.squads.length} different squads`);
