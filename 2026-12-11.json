@@ -1,0 +1,221 @@
+{
+ "schema": 2,
+ "layout": {
+  "width": 1920,
+  "height": 1080
+ },
+ "date": "2026-12-10",
+ "archiveDate": "2026-12-11",
+ "players": 11817,
+ "attacks": 92214,
+ "defenses": 92229,
+ "perfectDays": 31,
+ "zeroStarDefenses": 255,
+ "tripleRate": 0.3074153599236558,
+ "shielded": 2742,
+ "records": [
+  {
+   "label": "MOST NET GAIN",
+   "value": "+139",
+   "name": "Dũng_Kevin-99",
+   "tag": "8QG2P0RCV",
+   "tied": 0
+  },
+  {
+   "label": "FASTEST TRIPLE",
+   "value": "0:55",
+   "name": "武士道⭐♛ᴷᶤᶰᵍ Ｍ Ａ Ｘ",
+   "tag": "QYUYC809",
+   "tied": 0
+  },
+  {
+   "label": "BEST DEFENSE",
+   "value": "−140",
+   "name": "♠️Lâm_Vinh♠️",
+   "tag": "CLQV9Y2R",
+   "tied": 0
+  },
+  {
+   "label": "MOST 0★ DEFENSES",
+   "value": "2×0★",
+   "name": "i love cars",
+   "tag": "LP9QQG0U",
+   "tied": 1
+  },
+  {
+   "label": "BIGGEST CLIMBER",
+   "value": "▲ 12,425",
+   "name": "marinou",
+   "tag": "LU0Y0GCU0",
+   "tied": 0
+  },
+  {
+   "label": "GIANT KILLER",
+   "value": "+13,269",
+   "name": "♪侯賽因⚜ＨＡＫ．ＩＱ",
+   "tag": "2LYUVLLUU",
+   "tied": 0
+  },
+  {
+   "label": "LOWEST OFFENSE",
+   "value": "+0",
+   "name": "ƁεƝjz Riskz ㋡",
+   "tag": "RVJRYCV",
+   "tied": 0
+  },
+  {
+   "label": "GOLDEN HOUR",
+   "value": "03:00 UTC"
+  }
+ ],
+ "trending": [
+  {
+   "label": "Super Yeti Revive",
+   "code": "h0p8e8_14-1p9e39_48-2p7e19_24-7p4e59_60i1x26-1x64-1x147d1x5-1x9-2x120u3x1-1x6-1x23-1x28-1x58-1x75-2x82-1x97-8x147s1x17-5x98",
+   "usage": 13.79,
+   "deltaPts": 5.8,
+   "tripleRate": 37.7,
+   "attacks": 12697
+  },
+  {
+   "label": "Thrower Totem Spam",
+   "code": "h0p10e8_14-1p9e39_48-2p16e5_24-7p4e59_60i1x1-1x3-3x57-2x58d2x98u1x1-8x7-1x23-1x28-1x58-3x109-8x132-1x135s2x5-1x9-2x98-1x109-3x120",
+   "usage": 3.22,
+   "deltaPts": 0.75,
+   "tripleRate": 39.5,
+   "attacks": 2970
+  },
+  {
+   "label": "Super Bowler Smash",
+   "code": "h0p8e14_32-1p9e17_48-2p7e4_19-7p4e52_60i1x5-1x64-1x147d1x70-2x109u5x7-2x28-2x53-2x58-6x80-1x97-1x135s2x2-2x98-3x120",
+   "usage": 7.88,
+   "deltaPts": 0.55,
+   "tripleRate": 27.8,
+   "attacks": 7257
+  }
+ ],
+ "squads": {
+  "anyUsage": 57.98,
+  "anyTripleRate": 35,
+  "noSquadTripleRate": 24.9,
+  "top": [
+   {
+    "id": 199,
+    "name": "Balloon Squad",
+    "usage": 30.12,
+    "deltaPts": -0.34,
+    "tripleRate": 36,
+    "attacks": 27739
+   },
+   {
+    "id": 203,
+    "name": "Healer Squad",
+    "usage": 17.71,
+    "deltaPts": 6.71,
+    "tripleRate": 36.4,
+    "attacks": 16308
+   },
+   {
+    "id": 204,
+    "name": "P.E.K.K.A Titan Squad",
+    "usage": 14.5,
+    "deltaPts": 6.88,
+    "tripleRate": 38.9,
+    "attacks": 13357
+   },
+   {
+    "id": 197,
+    "name": "Wall Breaker Squad",
+    "usage": 11.83,
+    "deltaPts": 3.97,
+    "tripleRate": 33.8,
+    "attacks": 10893
+   },
+   {
+    "id": 195,
+    "name": "Barch Squad",
+    "usage": 6.18,
+    "deltaPts": 2.3,
+    "tripleRate": 32.1,
+    "attacks": 5691
+   }
+  ]
+ },
+ "equipment": [
+  {
+   "name": "Action Figure",
+   "hero": "Archer Queen",
+   "usage": 88.26,
+   "deltaPts": 1.33,
+   "tripleRate": 30.72,
+   "attacks": 81294
+  },
+  {
+   "name": "Eternal Tome",
+   "hero": "Grand Warden",
+   "usage": 78.12,
+   "deltaPts": 0.78,
+   "tripleRate": 30.95,
+   "attacks": 71953
+  },
+  {
+   "name": "Revenge Deck",
+   "hero": "Dragon Duke",
+   "usage": 63.4,
+   "deltaPts": 5.96,
+   "tripleRate": 31.93,
+   "attacks": 58397
+  },
+  {
+   "name": "Electro Fangs",
+   "hero": "Dragon Duke",
+   "usage": 54.53,
+   "deltaPts": 5.86,
+   "tripleRate": 32.13,
+   "attacks": 50228
+  },
+  {
+   "name": "Spiky Ball",
+   "hero": "Barbarian King",
+   "usage": 47.99,
+   "deltaPts": -8.24,
+   "tripleRate": 27.78,
+   "attacks": 44199
+  },
+  {
+   "name": "Heroic Torch",
+   "hero": "Grand Warden",
+   "usage": 47.61,
+   "deltaPts": 2.89,
+   "tripleRate": 29.03,
+   "attacks": 43850
+  }
+ ],
+ "army": {
+  "name": "Backpack Arrow Combo + Hog Rider Smash",
+  "players": 50,
+  "attacks": 379,
+  "tripleRate": 0.41688654353562005,
+  "avgStars": 2.203166226912929,
+  "code": "h1p16e17_48-2p7e34_4-4p10e50_40-7p4e59_53i1x6-2x123-1x56d1x1-1x70u1x97-1x12-2x82-2x10-5x1-1x195-6x201-1x135s5x5-1x9-3x10-2x120"
+ },
+ "mostUsed": {
+  "name": "Backpack Arrow Combo + LaLo",
+  "players": 3449,
+  "share": 0.29704590474549997
+ },
+ "extrasReady": true,
+ "meta": {
+  "schema": 2,
+  "archiveDate": "2026-12-11",
+  "archiveFinal": true,
+  "sourceGeneratedAt": 1796966458804,
+  "extras": true,
+  "renderedAt": "2026-12-12T05:05:46+00:00",
+  "png": "2026-12-11.png",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}

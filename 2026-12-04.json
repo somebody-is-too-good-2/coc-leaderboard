@@ -1,0 +1,207 @@
+{
+ "schema": 2,
+ "layout": {
+  "width": 1920,
+  "height": 1080
+ },
+ "date": "2026-12-03",
+ "archiveDate": "2026-12-04",
+ "players": 10341,
+ "attacks": 81789,
+ "defenses": 80923,
+ "perfectDays": 16,
+ "zeroStarDefenses": 231,
+ "tripleRate": 0.2667473621147098,
+ "shielded": 0,
+ "records": [
+  {
+   "label": "MOST NET GAIN",
+   "value": "+147",
+   "name": "ZOOS Yatta",
+   "tag": "PPVYC88R",
+   "tied": 0
+  },
+  {
+   "label": "FASTEST TRIPLE",
+   "value": "1:12",
+   "name": "Online♠️kids",
+   "tag": "2V2QV0RR2",
+   "tied": 2
+  },
+  {
+   "label": "BEST DEFENSE",
+   "value": "−134",
+   "name": "❤️H”, 1958",
+   "tag": "GRLPPGGRG",
+   "tied": 0
+  },
+  {
+   "label": "MOST 0★ DEFENSES",
+   "value": "2×0★",
+   "name": "S⚡Y - Panzehir",
+   "tag": "QY92LRJQP",
+   "tied": 1
+  },
+  {
+   "label": "LOWEST OFFENSE",
+   "value": "+103",
+   "name": "JKP⚡️Film2010⚡️",
+   "tag": "Q2LYYYJQJ",
+   "tied": 0
+  },
+  {
+   "label": "GOLDEN HOUR",
+   "value": "04:00 UTC"
+  }
+ ],
+ "trending": [
+  {
+   "label": "Backpack Arrow Combo + LaLo",
+   "code": "h1p9e48_17-2m1p16e4_5-6p17e35_43-7p4e59_53i1x8-1x76d4x11u1x76-16x199-1x188-3x63-4x10-3x1s3x10-3x5-2x120-1x70-1x9",
+   "usage": 16.95,
+   "deltaPts": null,
+   "tripleRate": 36.8,
+   "attacks": 13850
+  },
+  {
+   "label": "Queen Charge + Super Bowler Smash",
+   "code": "h0p9e32_14-1p17e16_48-2p7e19_4-7p10e52_56i2x1-1x57-2x58-1x64d1x120-2x5-1x9u1x5-5x7-2x28-2x58-6x80-1x97-1x109-1x135-1x6-1x1s3x35-3x2-1x53",
+   "usage": 13.13,
+   "deltaPts": null,
+   "tripleRate": 22.7,
+   "attacks": 10725
+  },
+  {
+   "label": "Super Bowler Smash",
+   "code": "h0p8e14_32-1p9e48_17-2p7e4_19-7p4e60_52i1x5-1x64-1x147d2x109-1x70u2x53-2x28-2x58-6x80-5x7-1x97-1x135s3x120-2x2-2x98",
+   "usage": 7.11,
+   "deltaPts": null,
+   "tripleRate": 24.4,
+   "attacks": 5812
+  }
+ ],
+ "squads": {
+  "anyUsage": 46.74,
+  "anyTripleRate": 31.5,
+  "noSquadTripleRate": 22.5,
+  "top": [
+   {
+    "id": 199,
+    "name": "Balloon Squad",
+    "usage": 30.79,
+    "deltaPts": null,
+    "tripleRate": 34.3,
+    "attacks": 25155
+   },
+   {
+    "id": 203,
+    "name": "Healer Squad",
+    "usage": 8.2,
+    "deltaPts": null,
+    "tripleRate": 26.6,
+    "attacks": 6696
+   },
+   {
+    "id": 197,
+    "name": "Wall Breaker Squad",
+    "usage": 5.97,
+    "deltaPts": null,
+    "tripleRate": 26.3,
+    "attacks": 4874
+   },
+   {
+    "id": 204,
+    "name": "P.E.K.K.A Titan Squad",
+    "usage": 4.55,
+    "deltaPts": null,
+    "tripleRate": 30.6,
+    "attacks": 3718
+   },
+   {
+    "id": 198,
+    "name": "Minion Squad",
+    "usage": 3.56,
+    "deltaPts": null,
+    "tripleRate": 33.5,
+    "attacks": 2909
+   }
+  ]
+ },
+ "equipment": [
+  {
+   "name": "Action Figure",
+   "hero": "Archer Queen",
+   "usage": 85.96,
+   "deltaPts": null,
+   "tripleRate": 26.13,
+   "attacks": 70221
+  },
+  {
+   "name": "Eternal Tome",
+   "hero": "Grand Warden",
+   "usage": 77.94,
+   "deltaPts": null,
+   "tripleRate": 26.63,
+   "attacks": 63674
+  },
+  {
+   "name": "Spiky Ball",
+   "hero": "Barbarian King",
+   "usage": 54.29,
+   "deltaPts": null,
+   "tripleRate": 24,
+   "attacks": 44348
+  },
+  {
+   "name": "Revenge Deck",
+   "hero": "Dragon Duke",
+   "usage": 53.82,
+   "deltaPts": null,
+   "tripleRate": 27.37,
+   "attacks": 43970
+  },
+  {
+   "name": "Giant Arrow",
+   "hero": "Archer Queen",
+   "usage": 46.94,
+   "deltaPts": null,
+   "tripleRate": 27.69,
+   "attacks": 38343
+  },
+  {
+   "name": "Electro Fangs",
+   "hero": "Dragon Duke",
+   "usage": 45.37,
+   "deltaPts": null,
+   "tripleRate": 27.19,
+   "attacks": 37067
+  }
+ ],
+ "army": {
+  "name": "Backpack Arrow Combo + LaLo",
+  "players": 3151,
+  "attacks": 24362,
+  "tripleRate": 0.3500944093259995,
+  "avgStars": 2.2117642229701997,
+  "code": "h1p9e48_17-2m1p16e4_5-6p17e35_43-7p4e59_53i1x8-1x76d4x11u1x76-3x63-4x10-3x1-16x199-1x188s3x5-1x9-3x10-1x70-2x120"
+ },
+ "mostUsed": {
+  "name": "Super Bowler Smash",
+  "players": 3620,
+  "share": 0.3516270033997086
+ },
+ "extrasReady": true,
+ "meta": {
+  "schema": 2,
+  "archiveDate": "2026-12-04",
+  "archiveFinal": true,
+  "sourceGeneratedAt": 1796441077753,
+  "extras": true,
+  "renderedAt": "2026-12-05T05:05:33+00:00",
+  "png": "2026-12-04.png",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}

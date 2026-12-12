@@ -1,0 +1,221 @@
+{
+ "schema": 2,
+ "layout": {
+  "width": 1920,
+  "height": 1080
+ },
+ "date": "2026-12-11",
+ "archiveDate": "2026-12-12",
+ "players": 11988,
+ "attacks": 92824,
+ "defenses": 92857,
+ "perfectDays": 39,
+ "zeroStarDefenses": 240,
+ "tripleRate": 0.3345363268120314,
+ "shielded": 2951,
+ "records": [
+  {
+   "label": "MOST NET GAIN",
+   "value": "+132",
+   "name": "BARLAS⚔️LEVİ",
+   "tag": "9UR0L8299",
+   "tied": 0
+  },
+  {
+   "label": "FASTEST TRIPLE",
+   "value": "1:02",
+   "name": "İronclad",
+   "tag": "YYYLRR00G",
+   "tied": 0
+  },
+  {
+   "label": "BEST DEFENSE",
+   "value": "−136",
+   "name": "Azzazello",
+   "tag": "LGJUJUPVG",
+   "tied": 0
+  },
+  {
+   "label": "MOST 0★ DEFENSES",
+   "value": "2×0★",
+   "name": "GOD’S⚡️Akaza",
+   "tag": "PGU0YLL9",
+   "tied": 2
+  },
+  {
+   "label": "BIGGEST CLIMBER",
+   "value": "▲ 12,753",
+   "name": "♪侯賽因⚜ＨＡＫ．ＩＱ",
+   "tag": "2LYUVLLUU",
+   "tied": 0
+  },
+  {
+   "label": "GIANT KILLER",
+   "value": "+1,585",
+   "name": "杰洛特LLX♥CC",
+   "tag": "G0YLY9YGJ",
+   "tied": 0
+  },
+  {
+   "label": "LOWEST OFFENSE",
+   "value": "+81",
+   "name": "☬Mσrnιngѕтαr☬",
+   "tag": "20JP8JCYR",
+   "tied": 0
+  },
+  {
+   "label": "GOLDEN HOUR",
+   "value": "03:00 UTC"
+  }
+ ],
+ "trending": [
+  {
+   "label": "Super Yeti Revive",
+   "code": "h0p8e8_14-1p9e39_48-2p7e19_24-7p4e59_60i1x26-1x64-1x147d1x5-1x9-2x120u3x1-1x6-1x23-1x28-1x58-1x75-2x82-1x97-8x147s1x17-5x98",
+   "usage": 18.86,
+   "deltaPts": 9.76,
+   "tripleRate": 45.6,
+   "attacks": 17487
+  },
+  {
+   "label": "LaLo",
+   "code": "h1p9e17_48-2m1p16e4_5-6p17e35_43-7p11e53_57i1x8-1x76d4x11u1x1-1x10-4x57-3x63-1x188-17x199s3x5-1x9-1x10-1x70-4x120",
+   "usage": 1.51,
+   "deltaPts": 1,
+   "tripleRate": 40.6,
+   "attacks": 1397
+  },
+  {
+   "label": "Thrower Totem Spam",
+   "code": "h0p10e8_14-1p9e39_48-2p16e5_24-7p4e59_60i1x1-1x3-3x57-2x58d2x98u1x1-8x7-1x23-1x28-1x58-3x109-8x132-1x135s2x5-1x9-2x98-1x109-3x120",
+   "usage": 3.22,
+   "deltaPts": 0.56,
+   "tripleRate": 42.7,
+   "attacks": 2984
+  }
+ ],
+ "squads": {
+  "anyUsage": 59.92,
+  "anyTripleRate": 38.2,
+  "noSquadTripleRate": 26.5,
+  "top": [
+   {
+    "id": 199,
+    "name": "Balloon Squad",
+    "usage": 28.18,
+    "deltaPts": -2.19,
+    "tripleRate": 36.4,
+    "attacks": 26133
+   },
+   {
+    "id": 203,
+    "name": "Healer Squad",
+    "usage": 21.45,
+    "deltaPts": 9.13,
+    "tripleRate": 43.6,
+    "attacks": 19889
+   },
+   {
+    "id": 204,
+    "name": "P.E.K.K.A Titan Squad",
+    "usage": 18.5,
+    "deltaPts": 9.5,
+    "tripleRate": 46.4,
+    "attacks": 17159
+   },
+   {
+    "id": 197,
+    "name": "Wall Breaker Squad",
+    "usage": 13.24,
+    "deltaPts": 4.57,
+    "tripleRate": 39.9,
+    "attacks": 12281
+   },
+   {
+    "id": 200,
+    "name": "Golem Witch Squad",
+    "usage": 8.85,
+    "deltaPts": 6.77,
+    "tripleRate": 49.5,
+    "attacks": 8208
+   }
+  ]
+ },
+ "equipment": [
+  {
+   "name": "Action Figure",
+   "hero": "Archer Queen",
+   "usage": 88.36,
+   "deltaPts": 1.11,
+   "tripleRate": 33.6,
+   "attacks": 81934
+  },
+  {
+   "name": "Eternal Tome",
+   "hero": "Grand Warden",
+   "usage": 78.41,
+   "deltaPts": 1.04,
+   "tripleRate": 33.62,
+   "attacks": 72707
+  },
+  {
+   "name": "Revenge Deck",
+   "hero": "Dragon Duke",
+   "usage": 66.25,
+   "deltaPts": 7.49,
+   "tripleRate": 35.67,
+   "attacks": 61437
+  },
+  {
+   "name": "Electro Fangs",
+   "hero": "Dragon Duke",
+   "usage": 57.69,
+   "deltaPts": 7.76,
+   "tripleRate": 35.97,
+   "attacks": 53499
+  },
+  {
+   "name": "Heroic Torch",
+   "hero": "Grand Warden",
+   "usage": 51.04,
+   "deltaPts": 5.73,
+   "tripleRate": 33.9,
+   "attacks": 47329
+  },
+  {
+   "name": "Giant Arrow",
+   "hero": "Archer Queen",
+   "usage": 43.28,
+   "deltaPts": -3.04,
+   "tripleRate": 32,
+   "attacks": 40137
+  }
+ ],
+ "army": {
+  "name": "Super Yeti Revive",
+  "players": 2493,
+  "attacks": 19274,
+  "tripleRate": 0.4498806682577566,
+  "avgStars": 2.375894988066826,
+  "code": "h0p8e32_63-1p9e39_48-2p7e4_19-7p4e59_60i1x57-2x109d1x2-1x70u1x97-1x58-1x5-1x10-1x1-1x197-1x200-1x203-4x204-1x188s2x5-4x98-1x109"
+ },
+ "mostUsed": {
+  "name": "Backpack Arrow Combo + LaLo",
+  "players": 3232,
+  "share": 0.27550933424260504
+ },
+ "extrasReady": true,
+ "meta": {
+  "schema": 2,
+  "archiveDate": "2026-12-12",
+  "archiveFinal": true,
+  "sourceGeneratedAt": 1797052961028,
+  "extras": true,
+  "renderedAt": "2026-12-12T05:48:19+00:00",
+  "png": "2026-12-12.png",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}

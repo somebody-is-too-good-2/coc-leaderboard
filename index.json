@@ -1,0 +1,82 @@
+{
+ "schema": 2,
+ "size": [
+  1920,
+  1080
+ ],
+ "latest": "2026-12-12",
+ "days": [
+  {
+   "date": "2026-12-12",
+   "png": "2026-12-12.png",
+   "json": "2026-12-12.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-12T05:48:19+00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "png": "2026-12-11.png",
+   "json": "2026-12-11.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-12T05:05:46+00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "png": "2026-12-10.png",
+   "json": "2026-12-10.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-11T05:05:44+00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "png": "2026-12-09.png",
+   "json": "2026-12-09.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-10T05:05:52+00:00"
+  },
+  {
+   "date": "2026-12-08",
+   "png": "2026-12-08.png",
+   "json": "2026-12-08.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-09T05:05:42+00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "png": "2026-12-07.png",
+   "json": "2026-12-07.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-08T05:06:17+00:00"
+  },
+  {
+   "date": "2026-12-06",
+   "png": "2026-12-06.png",
+   "json": "2026-12-06.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-07T05:05:39+00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "png": "2026-12-05.png",
+   "json": "2026-12-05.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-06T05:06:07+00:00"
+  },
+  {
+   "date": "2026-12-04",
+   "png": "2026-12-04.png",
+   "json": "2026-12-04.json",
+   "extras": true,
+   "final": true,
+   "renderedAt": "2026-12-05T05:05:33+00:00"
+  }
+ ]
+}
