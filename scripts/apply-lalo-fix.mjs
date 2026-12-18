@@ -18,6 +18,8 @@
 // Usage:   node apply-lalo-fix.mjs [dir-with-stats.js-season.js]     (default: current dir)
 // Run it AFTER apply-squad-fix.mjs (it needs expandSquads). Safe to run twice: files that already contain the fix are skipped.
 // The website's own copy (the private repo behind legendstats.pages.dev) needs the same change, otherwise the live page keeps the old grouping.
+//
+// This script also runs apply-pekka-titan-fix.mjs at the end (see the bottom), so the workflows that already call this file pick it up.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,3 +60,6 @@ for (const file of ['stats.js', 'season.js']) {
   console.log(`${file}: patched (LaLo family grouping)`);
 }
 if (failed) process.exit(1);
+
+// P.E.K.K.A Titan fix (armies were being named "Super Yetis"); reads the same directory argument from process.argv.
+await import('./apply-pekka-titan-fix.mjs');
