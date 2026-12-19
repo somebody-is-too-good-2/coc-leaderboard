@@ -172,7 +172,6 @@ function deduceStrategyName(army, townHall) {
   let queen = (army.heroes || []).find(h => h.name === 'Archer Queen');
   const rc = (army.heroes || []).find(h => h.name === 'Royal Champion');
   const duke = (army.heroes || []).find(h => h.name === 'Dragon Duke');
-  const king = (army.heroes || []).find(h => h.name === 'Barbarian King');
 
   if (!queen) {
     const queenEquip = ['Giant Arrow', 'Monolith Arrow', 'Healer Puppet', 'Invisibility Vial', 'Archer Puppet', 'Frozen Arrow'];
@@ -195,7 +194,6 @@ function deduceStrategyName(army, townHall) {
     if (h.equip2) allGear.add(h.equip2);
   });
   const dukeGear = heroGear(duke);
-  const kingGear = heroGear(king);
   const rcGear = heroGear(rc);
   // A Fireball army spends its Invisibility spells on the Fireball opener, so
   // none of the Duke Charge variants can apply when Fireball is equipped.
@@ -225,9 +223,6 @@ function deduceStrategyName(army, townHall) {
     }
   });
 
-  // King Charge (Blizzard Axe): Barbarian King with Blizzard Axe + Stick Horse and the Angry Jelly pet, backed by
-  // 3+ Invisibility spells (main + clan castle).
-  const hasKingCharge = king && king.pet === 'Angry Jelly' && kingGear.has('Blizzard Axe') && kingGear.has('Stick Horse') && invisCount >= 3;
   // Monolith Arrow on the queen, paired with one of the three pets that
   // support a Queen Charge (Unicorn, Greedy Raven, Angry Jelly) — no longer
   // locked to Angry Jelly specifically.
@@ -266,10 +261,10 @@ function deduceStrategyName(army, townHall) {
   // specific Fireball+Zap combo above so that stronger match still wins when
   // both would otherwise qualify.
   const hasZapBackpack = duke && dukeGear.has('Rocket Backpack') && lightningCount >= 1;
-  // Duke carrying the Revenge Deck with at least 2 Ice Blocks. Any gear whose name contains
+  // Duke carrying the Revenge Deck with at least 3 Ice Blocks. Any gear whose name contains
   // "revenge" counts. The Rocket Backpack openers above/below take priority over it (see the
   // `!dukeGear.has('Rocket Backpack')` check in the opener chain).
-  const hasIceBlockRevenge = duke && [...dukeGear].some(g => /revenge/i.test(String(g))) && iceBlockCount >= 2;
+  const hasIceBlockRevenge = duke && [...dukeGear].some(g => /revenge/i.test(String(g))) && iceBlockCount >= 3;
   const isTotemSpam = totemCount > 8;
   // Duke Rocket Backpack + Queen Giant Arrow with 3+ Earthquakes.
   const hasBackpackArrow = duke && dukeGear.has('Rocket Backpack') && queenHasGiantArrow && eqCount >= 3;
@@ -291,7 +286,6 @@ function deduceStrategyName(army, townHall) {
   else if (hasFireballZapBackpack) openerName = 'Fireball + Zap Backpack';
   else if (hasZapBackpack) openerName = 'Zap Backpack';
   else if (hasIceBlockRevenge && !dukeGear.has('Rocket Backpack')) openerName = 'Ice Block Revenge Deck';
-  else if (hasKingCharge) openerName = 'King Charge (Blizzard Axe)';
   else if (hasQueenCharge) openerName = 'Queen Charge';
   else if (hasRCCharge) openerName = 'RC Charge';
   else if (isSuperArcherWizardBlimp) openerName = 'Super Archer + Super Wizard Blimp';
@@ -413,7 +407,6 @@ const OPENER_PARTS = {
   'Zap Backpack': [['equip', 'Rocket Backpack'], ['spell', 'Lightning']],
   'Ice Block Revenge Deck': [['equip', '@revenge'], ['spell', 'Ice Block']],
   'Queen Charge': [['equip', 'Monolith Arrow'], ['pet', '@queen']],
-  'King Charge (Blizzard Axe)': [['equip', 'Blizzard Axe'], ['pet', 'Angry Jelly'], ['equip', 'Stick Horse'], ['spell', 'Invisibility']],
   'RC Charge': [['pet', '@rc'], ['equip', 'Electro Boots'], ['spell', 'Invisibility']],
   'Super Archer + Super Wizard Blimp': [['troop', 'Super Archer'], ['troop', 'Super Wizard'], ['troop', 'Battle Blimp']],
   'Blizzard': [['troop', 'Super Wizard'], ['troop', 'Battle Blimp'], ['spell', 'Invisibility']],
