@@ -62,5 +62,5 @@ for path in sorted(candidates):
         patched.append(path)
         print('patched icons only', path)
 
-open('.github/king-charge/patched.txt', 'w').write('\n'.join(patched))
+open('/tmp/patched.txt', 'w').write('\n'.join(patched))
 assert patched, 'no file contained the classifier'
