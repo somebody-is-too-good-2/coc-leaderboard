@@ -119,9 +119,22 @@ function loadSite(srcDir) {
     || (process.env.SITE_DIR && findFile(process.env.SITE_DIR, n, 6)) || findFile(srcDir, n, 8));
   const miss = names.filter((n, i) => !files[i]);
   if (miss.length) throw new Error(`site files not found in ${srcDir}: ${miss.join(', ')}. They must be on the branch the workflow checks out (set SITE_DIR if they sit in an unusual place).`);
+  // This workflow only syncs the site files; it never ran the apply-*-fix scripts the other workflows use, so ranked armies kept the site's old names
+  // (a P.E.K.K.A Titan army with Revive filed under "Super Yetis"). Run them here, on the copy this run loaded (the checkout is thrown away afterwards).
+  try {
+    const fixDir = path.join(__dirname, '..', 'scripts');
+    for (const dir of new Set(files.map(f => path.dirname(f)))) {
+      for (const script of ['apply-squad-fix.mjs', 'apply-lalo-fix.mjs']) { // apply-lalo-fix also runs the Pekka Titan and King Charge fixes
+        const file = path.join(fixDir, script);
+        if (fs.existsSync(file)) require('child_process').execFileSync(process.execPath, [file, dir], { stdio: 'inherit', timeout: 60000 });
+      }
+    }
+  } catch (err) { console.warn('[analyze-ranked] classifier fixes not applied:', err.message); }
   const stub = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : stub()), apply: () => stub(), construct: () => stub(), set: () => true });
   const ctx = vm.createContext({ console, document: stub(), window: stub(), navigator: stub(), location: stub(), localStorage: stub(), sessionStorage: stub(), innerWidth: 1000, setTimeout, clearTimeout, URL });
   for (const f of files) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f, timeout: 10000 });
+  // /wararmies' naming rules (Pekka Titan Smash, King Charge (Blizzard Axe), no Super Yeti Revive without a Super Yeti ...) on top of the site's copy
+  vm.runInContext(require('./classifier-patch.js').CLASSIFIER_PATCH, ctx, { filename: 'classifier-patch.js', timeout: 10000 });
   // The site's armyids.js has no entry for equipment id 61 yet (Minion Prince's Portal Pendant), so it would be named "#61". Fill the gap
   // here; once the site adds the id this does nothing.
   vm.runInContext("(function () { const eq = ARMY_IDS && ARMY_IDS.equip; if (eq && !eq[61]) eq[61] = ['Portal Pendant', 'equipment/portal_pendant.webp']; })();", ctx);
