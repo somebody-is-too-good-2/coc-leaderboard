@@ -63,3 +63,6 @@ if (failed) process.exit(1);
 
 // P.E.K.K.A Titan fix (armies were being named "Super Yetis"); reads the same directory argument from process.argv.
 await import('./apply-pekka-titan-fix.mjs');
+
+// King Charge (Blizzard Axe) = King + Angry Jelly + Blizzard Axe (the site still asks for Stick Horse + 3 Invisibility).
+await import('./apply-king-charge-fix.mjs');

@@ -8,7 +8,8 @@
 // no earlier rule, so they landed in "Super Yetis" and became the most used army in /legendstats.
 //
 // Fix (same as the bot's wararmies.js):
-//   1. "Pekka Titan Smash": more than 3 P.E.K.K.A and more than 3 Electro Titans (squads expanded). Checked before the Super Yeti rules.
+//   1. "Pekka Titan Smash": 3 or more P.E.K.K.A and 3 or more Electro Titans (squads expanded). Checked before the Super Yeti rules.
+//      (Was "more than 3": 3-squad builds fell through to "Electro Titan Smash" / "P.E.K.K.A Smash". A file patched with the old rule is upgraded.)
 //   2. Super Yeti Revive now needs an actual Super Yeti; a Revive spell alone no longer makes an army a Super Yeti army.
 //
 // Usage:   node apply-pekka-titan-fix.mjs [dir-with-stats.js-season.js]     (default: current dir)
@@ -21,7 +22,9 @@ import path from 'node:path';
 const dir = path.resolve(process.argv[2] || '.');
 const MARK = 'Pekka Titan Smash';
 const YETI_RULE = "else if (superYetiCount >= 5) mainCore = 'Super Yeti Revive';";
-const PEKKA_RULE = "else if ((troopsMain.find(t => t.name === 'P.E.K.K.A')?.count || 0) > 3 && (troopsMain.find(t => t.name === 'Electro Titan')?.count || 0) > 3) mainCore = 'Pekka Titan Smash';\n  ";
+const OLD_PEKKA_COND = "(troopsMain.find(t => t.name === 'P.E.K.K.A')?.count || 0) > 3 && (troopsMain.find(t => t.name === 'Electro Titan')?.count || 0) > 3";
+const NEW_PEKKA_COND = "(troopsMain.find(t => t.name === 'P.E.K.K.A')?.count || 0) >= 3 && (troopsMain.find(t => t.name === 'Electro Titan')?.count || 0) >= 3";
+const PEKKA_RULE = "else if (" + NEW_PEKKA_COND + ") mainCore = 'Pekka Titan Smash';\n  ";
 const OLD_REVIVE = "else if (troops.has('Super Yeti') || spells.has('Revive')) mainCore = 'Super Yeti Revive';";
 const NEW_REVIVE = "else if (troops.has('Super Yeti')) mainCore = 'Super Yeti Revive';";
 
@@ -30,6 +33,7 @@ for (const file of ['stats.js', 'season.js']) {
   const f = path.join(dir, file);
   if (!fs.existsSync(f)) { console.log(`${file}: not found, skipped`); continue; }
   let text = fs.readFileSync(f, 'utf8');
+  if (text.includes(OLD_PEKKA_COND)) { fs.writeFileSync(f, text.split(OLD_PEKKA_COND).join(NEW_PEKKA_COND)); console.log(`${file}: upgraded Pekka Titan Smash rule to 3+ squads`); continue; }
   if (text.includes(MARK)) { console.log(`${file}: already patched`); continue; }
   if (!text.includes('deduceStrategyName')) { console.log(`${file}: no deduceStrategyName, skipped`); continue; }
   if (text.split(YETI_RULE).length !== 2 || text.split(OLD_REVIVE).length !== 2) {
