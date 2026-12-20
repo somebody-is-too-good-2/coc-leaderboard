@@ -35,8 +35,20 @@ jobs:
           git clone --depth 1 --branch computed-townhall "$URL" out || { mkdir out; git -C out init -q -b computed-townhall; git -C out remote add origin "$URL"; }
       - name: Apply squad fix (squads count as their real troops)
         run: node scripts/apply-squad-fix.mjs site-source
+      - name: Fetch ranked crawler data (Town Hall 15 and up)
+        continue-on-error: true
+        run: |
+          # legend-ranked-crawler publishes one file per league group on its crawl-data branch; only this and last week are checked out.
+          git clone -q --depth 1 --filter=blob:none --sparse --branch crawl-data https://github.com/somebody-likes-clashofclans/legend-ranked-crawler.git crawler
+          git -C crawler sparse-checkout set --no-cone /stats/current.json
+          SEASON=$(node -p "require('./crawler/stats/current.json').season")
+          git -C crawler sparse-checkout set --no-cone /stats/current.json "/weeks/$SEASON/" "/weeks/$((SEASON - 604800))/"
+          node scripts/build-crawler-shards.mjs --crawler crawler --out crawler-shards --min-th 15
       - name: Compute Town Hall stats
-        run: node site-compute/precompute-site-stats.mjs --mode townhall --ranked data --site site-source --out out
+        run: |
+          # Town Hall 15+ uses the crawler's (much larger) player set on top of the old data; Town Hall 14 and below stays on the old data.
+          EXTRA=""; [ -d crawler-shards ] && EXTRA="--crawler crawler-shards --crawler-min-th 15"
+          node site-compute/precompute-site-stats.mjs --mode townhall --ranked data --site site-source --out out $EXTRA
       - name: Publish computed results (single commit so history never grows)
         working-directory: out
         run: |

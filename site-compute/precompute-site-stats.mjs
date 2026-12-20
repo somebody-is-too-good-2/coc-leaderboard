@@ -6,6 +6,7 @@ import zlib from 'node:zlib';
 import os from 'node:os';
 import v8 from 'node:v8';
 import { spawnSync } from 'node:child_process';
+import { mergeCrawler } from './crawler-merge.mjs';
 
 // Node's default heap (about 4 GB) is too small for a full 28-day season. Re-run this script once with a bigger heap
 // (three quarters of the machine's RAM, at most 8 GB) so the workflow does not need a NODE_OPTIONS / --max-old-space-size flag.
@@ -881,6 +882,8 @@ async function townhall() {
       };
       const shards = new Map();
       for (const th of [0, ...Array.from({ length: rkn }, (_, i) => i + 7)]) shards.set(th, await getShard(th));
+      // --crawler <dir>: add legend-ranked-crawler players for town halls >= --crawler-min-th (default 15); lower town halls stay on the old data
+      if (args.crawler && exists(path.resolve(args.crawler))) mergeCrawler(shards, path.resolve(args.crawler), week.key, +(args['crawler-min-th'] || 15), max);
       for (const sel of ['all', ...Array.from({ length: rkn }, (_, i) => String(i + 7))]) {
         const requested = sel === 'all' ? [0, ...Array.from({ length: rkn }, (_, i) => i + 7)] : [+sel], sets = requested.map((th) => ({ th, raw: shards.get(th) })).filter((x) => x.raw);
         if (!sets.length) continue;
