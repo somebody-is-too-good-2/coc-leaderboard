@@ -111,6 +111,13 @@ export function foldDay(agg, date, day, eodRanks) {
   return true;
 }
 
+// Everyone's season rank comes from ONE end-of-day board (the newest), so two players never share a stale rank.
+export function applyRanks(agg, ranks, date) {
+  if (!ranks?.size) return;
+  for (const [tag, p] of Object.entries(agg.players || {})) { p.r = ranks.get(normTag(tag)) || 0; p.r0 ||= p.r; }
+  agg.rankDate = date;
+}
+
 // ranks from eod/<date>.json.gz (same shape the website reads); returns Map(tag -> rank) or null
 export function loadEodRanks(file) {
   const raw = readGz(file, null);

@@ -308,7 +308,7 @@ function familyLabel(key) {
 const canonicalFamily = (key) => (familyLabel(key) === 'LaLo' ? 'family:lalo' : key);
 
 // ───── Average offense / defense around every rank (feeds /legendstats "Avg offense & defense by rank") ─────
-// For a centre rank R the window is every player ranked R-5 … R+5 (season rank). Offense is the trophies those players gained per 8 attacks
+// The rank 1 point is the #1 player alone. For every other centre rank R the window is every player ranked R-5 … R+5 (season rank). Offense is the trophies those players gained per 8 attacks
 // (a full Legend Day), defense the trophies they lost per 8 defenses, e.g. "+235 / 8" and "−200 / 8" at rank 1,000.
 // Centres: rank 1, every 5th rank up to 100, then every 25th rank to the end of the ladder (~14k players -> ~580 points).
 const RANK_WINDOW = 5;
@@ -327,12 +327,12 @@ function computeRankLadder(agg) {
   const firstAtLeast = (rank) => { let lo = 0, hi = rows.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (rows[mid].r >= rank) hi = mid; else lo = mid + 1; } return lo; };
   const maxRank = rows.at(-1).r, points = [];
   for (const center of rankLadderCenters(maxRank)) {
-    const lo = firstAtLeast(Math.max(1, center - RANK_WINDOW)), hi = firstAtLeast(center + RANK_WINDOW + 1), n = hi - lo;
+    const lo = firstAtLeast(Math.max(1, center - RANK_WINDOW)), hi = firstAtLeast(center === 1 ? 2 : center + RANK_WINDOW + 1), n = hi - lo;
     const na = NA[hi] - NA[lo], nd = ND[hi] - ND[lo];
     if (!n || na < 8) continue;
     points.push([center, n, na, nd, +(8 * (A[hi] - A[lo]) / na).toFixed(1), nd ? +(8 * (D[hi] - D[lo]) / nd).toFixed(1) : null, +(100 * (S3[hi] - S3[lo]) / na).toFixed(1)]);
   }
-  return points.length ? { window: RANK_WINDOW, maxRank, rankedPlayers: rows.length, fields: RANK_LADDER_FIELDS, points, outliers: rankLadderOutliers(points, rows, firstAtLeast) } : null;
+  return points.length ? { window: RANK_WINDOW, topExact: true, maxRank, rankedPlayers: rows.length, fields: RANK_LADDER_FIELDS, points, outliers: rankLadderOutliers(points, rows, firstAtLeast) } : null;
 }
 
 // ───── Outlier windows: who is behind the spikes and dips on the rank ladder ─────
@@ -355,7 +355,7 @@ function ladderOutliers(rows, get, minDev, thin = new Set(), k = 8) {
   const out = new Map();
   rows.forEach((r, i) => {
     const v = Number(get(r));
-    if (get(r) == null || !Number.isFinite(v)) return;
+    if (r.rank === 1 || get(r) == null || !Number.isFinite(v)) return; // #1 is a real player, not a noisy window
     const near = [], pos = (row) => Math.log10(Math.max(1, row.rank));
     for (let j = Math.max(0, i - k); j <= Math.min(rows.length - 1, i + k); j++) {
       const w = j === i ? null : get(rows[j]);
@@ -805,6 +805,9 @@ async function season() {
     installArmyDaySummarizer(context);
     installArmyPerformers(context);
     const S = await call(context, 'computeSeason(__input.agg, () => {}, () => false)', { agg: raw });
+    const eodFile = (d) => path.join(dataDir, 'eod', `${d}.json.gz`);
+    const rankDay = (raw.days || []).map((d) => String(d).slice(0, 10)).sort().reverse().find((d) => exists(eodFile(d)));
+    if (rankDay) (await import('../scanner/Seasonagg.mjs')).applyRanks(raw, eodRanks(readGz(eodFile(rankDay))), rankDay);
     const archiveBase = `${repo}/archive-s${key}`;
     const archiveDates = (raw.days || []).map((d) => String(d).slice(0, 10)).sort();
     const rankByTag = new Map(Object.entries(raw.players || {}).map(([tag, p]) => [norm(tag), Number(p.r) || 0]));

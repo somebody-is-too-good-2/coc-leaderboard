@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { emptySeason, foldDay, readGz, writeGz, loadEodRanks } from './Seasonagg.mjs';
+import { emptySeason, foldDay, readGz, writeGz, loadEodRanks, applyRanks } from './Seasonagg.mjs';
 
 const OUT_DIR = process.env.OUT_DIR || 'data-out';
 const BL_DIR = path.join(OUT_DIR, 'battlelogs');
@@ -58,6 +58,13 @@ for (const a of index.archives) {
   (groups.get(idx) || groups.set(idx, []).get(idx)).push(a.date);
 }
 
+const eodFile = d => path.join(OUT_DIR, 'eod', `${d}.json.gz`);
+// The crawl that closes a day can finish before that day's rank snapshot is written (the next run writes it): wait up to 12h.
+for (const [idx, dates] of groups) {
+  const ready = dates.filter(d => fs.existsSync(eodFile(d)) || Date.now() - Date.parse(`${d}T05:00:00Z`) > DAY_MS / 2);
+  if (ready.length) groups.set(idx, ready); else groups.delete(idx);
+}
+
 const remote = git(OUT_DIR, 'remote', 'get-url', 'origin');
 let failures = 0;
 
@@ -85,8 +92,10 @@ for (const [idx, dates] of groups) {
     for (const d of all) {
       if (agg.days.includes(d)) continue;
       const day = readGz(path.join(tmp, 'days', `${d}.json.gz`), null);
-      if (day) foldDay(agg, d, day, loadEodRanks(path.join(OUT_DIR, 'eod', `${d}.json.gz`)));
+      if (day) foldDay(agg, d, day, loadEodRanks(eodFile(d)));
     }
+    const rankDay = [...agg.days].reverse().find(d => fs.existsSync(eodFile(d)));
+    if (rankDay) applyRanks(agg, loadEodRanks(eodFile(rankDay)), rankDay);
     writeGz(sf, agg);
 
     // Compact global payload for Discord and other clients. The site keeps
