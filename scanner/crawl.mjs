@@ -106,9 +106,22 @@ store.meta.legendCountHistory ||= [];
 store.meta.checkedSeeds ||= {};
 delete store.meta.endOfDaySnapshot; // legacy field from the old on-disk store
 
+// Players who just promoted from Legend II: legend-ranked-crawler publishes the list after each ranked week (Monday 05:00 UTC).
+// They are looked up and tracked, and the trophy floor below does not apply to them for 4 weeks (they are only just in).
+const PROMOTIONS_URL = process.env.PROMOTIONS_URL || 'https://raw.githubusercontent.com/somebody-likes-clashofclans/legend-ranked-crawler/crawl-data/stats/promotions-l1.json';
+const WEEK_S = 604800;
+store.meta.promoted ||= {}; // tag -> ranked week (season id) they promoted from
+try {
+  const r = await fetch(PROMOTIONS_URL, { signal: AbortSignal.timeout(30000) });
+  if (r.ok) { const j = await r.json(); for (const p of j.players || []) if (p.tag && j.season) store.meta.promoted[normalizeTag(p.tag)] = j.season; }
+  else if (r.status !== 404) console.warn(`promotion list: HTTP ${r.status}`);
+} catch (e) { console.warn(`promotion list not loaded: ${e.message}`); }
+for (const [t, s] of Object.entries(store.meta.promoted)) if (Date.now() / 1000 > s + 5 * WEEK_S) delete store.meta.promoted[t];
+const isPromoted = t => Object.hasOwn(store.meta.promoted, t);
+
 // drop anything the old scanner left behind that is not useful (wrong tier, or fell under the trophy floor)
 for (const [t, p] of Object.entries(store.players)) {
-  if (p.leagueId !== LEGEND_I_ID || (p.trophies || 0) < LEGEND_MIN_TROPHIES) delete store.players[t];
+  if (p.leagueId !== LEGEND_I_ID || ((p.trophies || 0) < LEGEND_MIN_TROPHIES && !isPromoted(t))) delete store.players[t];
 }
 for (const [t, c] of Object.entries(store.clans)) if (!c.lastScanned) delete store.clans[t];
 
@@ -148,7 +161,7 @@ function savePlayer(p, clanTagFallback) {
   const clan = p.clan || {};
   // Not in Legend I (wrong tier, or under the trophy floor) -> make sure they are NOT on the board.
   // Newly qualifying players fall through and get added; this runs for every member of every scanned clan.
-  if (tier.id !== LEGEND_I_ID || (p.trophies || 0) < LEGEND_MIN_TROPHIES) {
+  if (tier.id !== LEGEND_I_ID || ((p.trophies || 0) < LEGEND_MIN_TROPHIES && !isPromoted(p.tag))) {
     delete store.players[p.tag];
     return false;
   }
@@ -360,6 +373,13 @@ if (playerSeeds.length) {
   await pool(playerSeeds, CONCURRENCY, async t => { await fetchPlayer(t); store.meta.checkedSeeds[t] = 1; });
 }
 
+
+// newly promoted players not on the board yet (retried for 3 days after the week ended, in case the game has not moved them over)
+const toAdd = Object.entries(store.meta.promoted).filter(([t, s]) => !store.players[t] && Date.now() / 1000 < s + WEEK_S + 3 * 86400).map(([t]) => t);
+if (toAdd.length) {
+  await pool(toAdd, CONCURRENCY, fetchPlayer);
+  console.log(`promoted from Legend II: added ${toAdd.filter(t => store.players[t]).length} of ${toAdd.length} to the Legend I board`);
+}
 
 // clan seeds
 for (const t of await readJson('scanner/seeds.json', [])) queueCandidate(t);
