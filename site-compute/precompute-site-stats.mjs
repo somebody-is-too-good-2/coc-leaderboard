@@ -849,6 +849,11 @@ async function season() {
     console.log(`[precompute:season] ${key}: heap ${heapMb()} MB after the daily summaries`);
     console.log(`[precompute:season] ${key}: ${dayRows.length} days, ${S.armyTrend.armies.length} armies, ${S.armyTrend.openers.length} openers`);
     writeGz(`${key}.json.gz`, { schema: 2, kind: 'season', key, computedAt: isoNow(), sourceGeneratedAt: raw.generatedAt || null, S });
+    // /legendstats "Lowest avg defense": every player ranked in the latest EOD top 10,000, as [tag, name, rank, lost, defenses, days]
+    writeJson(`leaderboards/${key}-defense.json`, {
+      key, rankDate: raw.rankDate || null, days: S.agg?.days?.length || 0,
+      rows: (S.rows || []).filter((r) => r.rank > 0 && r.rank <= 10000 && r.nd >= 8).map((r) => [r.tag, r.name || r.tag, r.rank, r.d, r.nd, r.dy]),
+    });
     writeJson(`leaderboards/${key}.json`, {
       schema: 1, kind: 'season-leaderboards', key, season: S.agg?.season || key,
       days: S.agg?.days?.length || 0, lengthDays: S.agg?.lengthDays || 28,
