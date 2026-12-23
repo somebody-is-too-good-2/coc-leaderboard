@@ -245,7 +245,8 @@ function installArmyPerformers(context) {
       return { tag, name: p.n || tag, rank: p.r || 0, perDay: +(p.a / p.dy).toFixed(2), days: p.dy, attacks: p.na, triples: p.s3,
         strategy: top ? top.label : null, strategyAttacks: top ? top.n : 0, share: top && coded ? +(top.n / coded).toFixed(3) : 0,
         tripleRate: top && top.n ? +(100 * top.s3 / top.n).toFixed(1) : null, code: top ? top.code : '', portal: !!(top && top.portal),
-        mix: mine.slice(0, 3).map((m) => ({ label: m.label, attacks: m.n })) };
+        mix: mine.slice(0, 3).map((m) => ({ label: m.label, attacks: m.n })),
+        allMix: mine.map((m) => ({ label: m.label, attacks: m.n })) };
     });
     const mixMap = new Map();
     for (const r of avgOffense) { const k = r.strategy || 'Unknown'; let x = mixMap.get(k); if (!x) mixMap.set(k, (x = { label: k, players: 0, perDay: 0 })); x.players++; x.perDay += r.perDay; }
