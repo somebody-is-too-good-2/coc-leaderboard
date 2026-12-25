@@ -101,7 +101,7 @@ async function loadState() {
 }
 await fs.mkdir(OUT_DIR, { recursive: true });
 const store = await loadState();
-store.clans ||= {}; store.players ||= {}; store.meta ||= {}; store.queue ||= [];
+store.clans ||= {}; store.players ||= {}; store.meta ||= {}; store.queue ||= []; store.lower ||= {};
 store.meta.legendCountHistory ||= [];
 store.meta.checkedSeeds ||= {};
 delete store.meta.endOfDaySnapshot; // legacy field from the old on-disk store
@@ -159,6 +159,9 @@ function savePlayer(p, clanTagFallback) {
   if (!p || !p.tag) return false;
   const tier = p.leagueTier || p.league || {};
   const clan = p.clan || {};
+  // Legend II / III members seen along the way: the sample the bot estimates their global rank from
+  if (tier.id === 105000035 || tier.id === 105000034) store.lower[p.tag] = [tier.id, p.trophies || 0, Date.now()];
+  else delete store.lower[p.tag];
   // Not in Legend I (wrong tier, or under the trophy floor) -> make sure they are NOT on the board.
   // Newly qualifying players fall through and get added; this runs for every member of every scanned clan.
   if (tier.id !== LEGEND_I_ID || ((p.trophies || 0) < LEGEND_MIN_TROPHIES && !isPromoted(p.tag))) {
@@ -452,6 +455,13 @@ if (EOD_KEEP_DAYS > 0 && eodDates.length > EOD_KEEP_DAYS) {
   eodDates = eodDates.slice(-EOD_KEEP_DAYS);
 }
 
+// trophies reset weekly, so only recently seen players count
+const lower = { generatedAt: Date.now(), legendI: players.length, II: [], III: [] };
+for (const [tag, [id, trophies, seen]] of Object.entries(store.lower)) {
+  if (Date.now() - seen > 2 * 86400000) delete store.lower[tag];
+  else lower[id === 105000035 ? 'II' : 'III'].push(trophies);
+}
+await fs.writeFile(path.join(OUT_DIR, 'lower.json.gz'), await gzip(JSON.stringify(lower)));
 await write('leaderboard.json', { generatedAt: Date.now(), players });
 await write('meta.json', {
   generatedAt: Date.now(),
