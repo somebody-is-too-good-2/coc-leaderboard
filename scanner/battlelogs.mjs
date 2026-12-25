@@ -20,6 +20,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { promisify } from 'node:util';
+import { dayRanks } from './dayranks.mjs';
 
 const gzip = promisify(zlib.gzip);
 const gunzip = promisify(zlib.gunzip);
@@ -326,6 +327,8 @@ function statsSummary(day) {
     stars, topPlayers: players.sort((a, b) => b.trophies - a.trophies).slice(0, 100),
     armies: [...armies].map(([code, v]) => ({ code, ...v })).sort((a, b) => b.uses - a.uses).slice(0, 10) };
 }
+// global offense / defense rankings (read by the bot's /legendsday)
+await writeGz(path.join(BL_DIR, 'ranks-live.json.gz'), dayRanks(live, trophyGain));
 const liveSummary = statsSummary(live);
 await fs.writeFile(path.join(BL_DIR, 'stats.json'), JSON.stringify(liveSummary));
 
@@ -346,6 +349,7 @@ if (needCatchup) {
     ...view(reset - DAY_MS, reset),
   };
   await writeGz(closedFile, day);
+  await writeGz(path.join(BL_DIR, `ranks-${closedKey}.json.gz`), dayRanks(day, trophyGain));
   archiveInfo = state.meta.archives[closedKey] = { final, writtenAt: generatedAt, playersRefreshedAfterReset: refreshed };
   console.log(`battlelogs: wrote ${closedKey}.json.gz (${day.playersWithBattles} players, ${day.attacks} attacks, ${day.defenses} defenses, ${refreshed}/${roster.length} refreshed${final ? ', final' : ''})`);
 }
@@ -353,7 +357,7 @@ if (needCatchup) {
 // retention for daily files
 let dates = (await fs.readdir(BL_DIR)).filter(f => /^\d{4}-\d{2}-\d{2}\.json\.gz$/.test(f)).map(f => f.slice(0, 10)).sort();
 if (KEEP_DAYS > 0 && dates.length > KEEP_DAYS) {
-  for (const d of dates.slice(0, -KEEP_DAYS)) { await fs.unlink(path.join(BL_DIR, `${d}.json.gz`)); delete state.meta.archives[d]; }
+  for (const d of dates.slice(0, -KEEP_DAYS)) { await fs.unlink(path.join(BL_DIR, `${d}.json.gz`)); delete state.meta.archives[d]; await fs.rm(path.join(BL_DIR, `ranks-${d}.json.gz`), { force: true }); }
   dates = dates.slice(-KEEP_DAYS);
 }
 for (const k of Object.keys(state.meta.archives)) if (!dates.includes(k)) delete state.meta.archives[k];
