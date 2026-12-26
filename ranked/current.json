@@ -1,0 +1,38 @@
+{
+ "weekKey": "2026-12-21",
+ "start": "2026-12-21T17:00:00.000Z",
+ "end": "2026-12-27T05:00:00.000Z",
+ "updatedAt": "2026-12-26T18:14:21.444Z",
+ "mode": "trophies",
+ "tagsInSeed": 81225,
+ "crawledThisRun": 5670,
+ "failedThisRun": 0,
+ "logsDueAtStart": 19347,
+ "groupsDueAtStart": 29074,
+ "groupsNeverFetchedAtStart": 0,
+ "profilesDueAtStart": 56966,
+ "incompleteAtStart": 55,
+ "incompleteLeft": 55,
+ "apiErrors": {
+  "players:525": 1
+ },
+ "apiErrorSamples": {
+  "players:525": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/\",\"title\":\"Error 525: SSL handshake failed\",\"status\":525,\"detail\":\"The SSL/TLS handshake between Cloudflare and the origin server failed. The origin's SSL configuration is not compati"
+ },
+ "gapsThisRun": 0,
+ "groupsThisRun": 7290,
+ "groupMembersUpdated": 8799,
+ "profilesThisRun": 3185,
+ "callsUsed": 16200,
+ "callBudget": 16200,
+ "playersTracked": 81377,
+ "playersWithBattles": 48612,
+ "playersWithLeague": 81295,
+ "playersWithGroupData": 36006,
+ "battles": 1529081,
+ "battleTypesSeen": {
+  "homevillage": 143633,
+  "legend": 67163,
+  "ranked": 56553
+ }
+}
