@@ -456,7 +456,7 @@ if (EOD_KEEP_DAYS > 0 && eodDates.length > EOD_KEEP_DAYS) {
 }
 
 // trophies reset weekly, so only recently seen players count
-const lower = { generatedAt: Date.now(), legendI: players.length, II: [], III: [] };
+const lower = { generatedAt: Date.now(), legendI: players.length, I: players.map(p => p.trophies), II: [], III: [] };
 for (const [tag, [id, trophies, seen]] of Object.entries(store.lower)) {
   if (Date.now() - seen > 2 * 86400000) delete store.lower[tag];
   else lower[id === 105000035 ? 'II' : 'III'].push(trophies);
