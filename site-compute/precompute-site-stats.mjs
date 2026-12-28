@@ -813,6 +813,7 @@ async function season() {
     const archiveDates = (raw.days || []).map((d) => String(d).slice(0, 10)).sort();
     const rankByTag = new Map(Object.entries(raw.players || {}).map(([tag, p]) => [norm(tag), Number(p.r) || 0]));
     const dayRows = [], tripleDays = [];
+    let armyBandsDay = null; // the newest saved Legend Day on its own ("Most used yesterday")
     for (const date of archiveDates) {
       const local = path.join(dataDir, `archive-s${key}`, 'days', `${date}.json.gz`);
       let dayRaw;
@@ -821,6 +822,11 @@ async function season() {
       if (!dayRaw) throw new Error(`Could not load archived season battlelog ${date}.`);
       dayRows.push(await call(context, '__summarizeArmyDay(__input.date, __input.players)', { date, players: dayRaw.players || {} }));
       tripleDays.push(summarizeTripleDay(dayRaw.players || {}, rankByTag));
+      if (date === archiveDates.at(-1)) {
+        const { emptySeason, foldDay } = await import('../scanner/Seasonagg.mjs');
+        const oneDay = emptySeason(key, anchor + n * span, 28);
+        if (foldDay(oneDay, date, dayRaw, rankByTag)) armyBandsDay = { date, ...computeArmyBands(oneDay, vm.runInContext('infoOf', context)) };
+      }
       dayRaw = null;
     }
     if (!dayRows.length) throw new Error(`No saved battlelog days found for season ${key}.`);
@@ -867,6 +873,7 @@ async function season() {
       tripleDaily,
       rankLadder,
       armyBands,
+      armyBandsDay,
     });
 
   }
