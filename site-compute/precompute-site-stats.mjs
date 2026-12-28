@@ -410,19 +410,30 @@ const ARMY_BANDS = [[1, 10], [11, 100], [101, 500], [501, 1000], [1001, 2500], [
 const BAND_TOP_ARMIES = 8;
 const bandLabel = (min, max) => (min === 1 ? `Top ${fmtN(max)}` : max === Infinity ? `${fmtN(min)}+` : `${fmtN(min)}–${fmtN(max)}`);
 function computeArmyBands(agg, infoOf) {
-  const bands = ARMY_BANDS.map(([min, max]) => ({ min, max, players: 0, attacks: 0, defenses: 0, triples: 0, stars: 0, gained: 0, lost: 0, coded: 0, fam: new Map() }));
+  const bands = ARMY_BANDS.map(([min, max]) => ({ min, max, players: 0, attacks: 0, defenses: 0, triples: 0, stars: 0, gained: 0, lost: 0, coded: 0, fam: new Map(), op: new Map() }));
   const familyOf = new Map();
   const family = (code) => {
     let key = familyOf.get(code);
     if (key === undefined) { try { key = canonicalFamily(infoOf(code).group); } catch { key = null; } familyOf.set(code, key); }
     return key;
   };
+  // Openers are counted beside the army families, per share code, over the same players. Every Spam spelling is one opener.
+  const openerOf = new Map();
+  const openerName = (code) => {
+    let name = openerOf.get(code);
+    if (name === undefined) {
+      try { const cls = infoOf(code).cls; name = String(cls.openerRaw || cls.opener || '').trim() || null; } catch { name = null; }
+      if (name && /^(totem\s+)?spam(\s+opener)?$/i.test(name)) name = 'Spam';
+      openerOf.set(code, name);
+    }
+    return name;
+  };
   for (const p of Object.values(agg.players || {})) {
     if (!(p.r > 0) || !(p.na || p.nd)) continue;
     const band = bands.find((b) => p.r >= b.min && p.r <= b.max);
     if (!band) continue;
     band.players++; band.attacks += p.na || 0; band.defenses += p.nd || 0; band.triples += p.s3 || 0; band.stars += p.st || 0; band.gained += p.a || 0; band.lost += p.d || 0;
-    const seen = new Set();
+    const seen = new Set(), seenOpeners = new Set();
     for (const [ci, v] of Object.entries(p.arm || {})) {
       const code = agg.codes[+ci], key = code && family(code);
       if (!key) continue;
@@ -431,6 +442,12 @@ function computeArmyBands(agg, infoOf) {
       f.uses += v[0]; f.st += v[1]; f.s3 += v[2]; f.t += v[3];
       if (!seen.has(key)) { seen.add(key); f.players++; }
       if (f.variants.has(code) || f.variants.size < 300) f.variants.set(code, (f.variants.get(code) || 0) + v[0]);
+      const name = openerName(code);
+      if (!name) continue;
+      let o = band.op.get(name); if (!o) band.op.set(name, (o = { key: name, uses: 0, st: 0, s3: 0, t: 0, players: 0, variants: new Map() }));
+      o.uses += v[0]; o.st += v[1]; o.s3 += v[2]; o.t += v[3];
+      if (!seenOpeners.has(name)) { seenOpeners.add(name); o.players++; }
+      if (o.variants.has(code) || o.variants.size < 300) o.variants.set(code, (o.variants.get(code) || 0) + v[0]);
     }
   }
   return {
@@ -446,6 +463,11 @@ function computeArmyBands(agg, infoOf) {
           key: f.key, label: familyLabel(f.key), uses: f.uses, usageRate: b.coded ? +(100 * f.uses / b.coded).toFixed(1) : 0, players: f.players,
           triples: f.s3, tripleRate: f.uses ? +(100 * f.s3 / f.uses).toFixed(1) : null, avgStars: f.uses ? +(f.st / f.uses).toFixed(2) : null,
           avgTrophies: f.uses ? +(f.t / f.uses).toFixed(1) : null, code: [...f.variants].sort((x, y) => y[1] - x[1])[0]?.[0] || '',
+        })),
+        openers: [...b.op.values()].sort((x, y) => y.uses - x.uses).slice(0, BAND_TOP_ARMIES).map((o) => ({
+          key: o.key, label: o.key, uses: o.uses, usageRate: b.coded ? +(100 * o.uses / b.coded).toFixed(1) : 0, players: o.players,
+          triples: o.s3, tripleRate: o.uses ? +(100 * o.s3 / o.uses).toFixed(1) : null, avgStars: o.uses ? +(o.st / o.uses).toFixed(2) : null,
+          avgTrophies: o.uses ? +(o.t / o.uses).toFixed(1) : null, code: [...o.variants].sort((x, y) => y[1] - x[1])[0]?.[0] || '',
         })),
         otherUses: rest.reduce((n, f) => n + f.uses, 0), otherTriples: rest.reduce((n, f) => n + f.s3, 0), otherArmies: rest.length,
       };
