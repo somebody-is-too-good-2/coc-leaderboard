@@ -35,14 +35,17 @@ const HELPER = `// ---- LaLo family fix: a balloon-heavy army is ONE family, how
 const LALO_MIN_BALLOONS = 15;
 function armyGroupOf(code, cls) {
   try {
-    let balloons = 0;
+    let balloons = 0, superMinions = 0;
     for (const [id, n] of expandSquads(armyCounts(secOf(code, /u([\\dx-]*)/)))) {
       if (isSiegeId(id)) continue;
       const nm = (ARMY_IDS.troop[id] || [])[0];
       if (nm === 'Balloon' || nm === 'Rocket Balloon') balloons += n;
+      if (nm === 'Super Minion') superMinions += n;
     }
     const raw = (cls && cls.strategy) || '';
     if (balloons >= LALO_MIN_BALLOONS && !(raw.includes('Super Minion') && raw.includes('Rocket Balloons'))) return 'family:lalo';
+    // Fireball Super Minions is its own army. Without this it lands in "rocket balloons", which is shown as LaLo.
+    if (superMinions > 0 && armyFamilyKey(cls && cls.core) === 'family:rocket balloons') return 'family:fireball super minions';
   } catch { /* fall through to the classifier's family */ }
   return armyFamilyKey(cls && cls.core);
 }
