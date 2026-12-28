@@ -68,7 +68,7 @@ module.exports = { CLASSIFIER_PATCH: String.raw`(function () {
       }
     }
     // 2) air defense snipe, decided after the core is known (same rule as /wararmies)
-    if (res && res.openerRaw === 'Spam Opener' && res.core === 'Hydra Air Smash' && army) {
+    if (res && (res.openerRaw === 'Spam Opener' || res.openerRaw === 'Duke Fang Revive Spam') && res.core === 'Hydra Air Smash' && army) {
       const gear = (h) => new Set([h && h.equip1, h && h.equip2].filter(Boolean));
       const heroes = army.heroes || [];
       const duke = heroes.find((h) => h.name === 'Dragon Duke');
@@ -85,7 +85,7 @@ module.exports = { CLASSIFIER_PATCH: String.raw`(function () {
   // openers /wararmies ranks below it (Totem Spam and the Fireball / Backpack / Zap / Ice Block Revenge openers keep their name).
   const KING_CHARGE = 'King Charge (Blizzard Axe)';
   const OUTRANKS_KING = new Set(['Spam', 'Fireball + Backpack Arrow (Blower)', 'Fireball + Backpack Blower', 'Blower Backpack', 'Fireball + Zap Backpack', 'Zap Backpack', 'Ice Block Revenge Deck', KING_CHARGE]);
-  deduceStrategyName = function (army, townHall) {
+  const withKingCharge = function (army, townHall) {
     const res = withCoreFixes(army, townHall);
     if (!res || !res.core || !army) return res;
     const king = (army.heroes || []).find((h) => h && h.name === 'Barbarian King');
@@ -94,7 +94,20 @@ module.exports = { CLASSIFIER_PATCH: String.raw`(function () {
     return Object.assign({}, res, { opener: KING_CHARGE, openerRaw: KING_CHARGE, strategy: capitalizeWords(KING_CHARGE) + ' + ' + capitalizeWords(res.core) });
   };
 
+  // 6) Duke Fang Revive Spam = Dragon Duke + Phoenix pet + Electro Fangs + 3 or more Revive spells. The last resort: it only takes over
+  // from the plain spam fallback, after every other opener above has had its turn.
+  const DUKE_REVIVE = 'Duke Fang Revive Spam';
+  deduceStrategyName = function (army, townHall) {
+    const res = withKingCharge(army, townHall);
+    if (!res || !res.core || !army || res.openerRaw !== 'Spam Opener' || res.core === 'Farming Army') return res;
+    const duke = (army.heroes || []).find((h) => h && h.name === 'Dragon Duke');
+    const revives = [...(army.spells || []), ...(army.ccSpells || [])].reduce((n, s) => (s.name === 'Revive' ? n + (s.count || 0) : n), 0);
+    if (!duke || duke.pet !== 'Phoenix' || ![duke.equip1, duke.equip2].includes('Electro Fangs') || revives < 3) return res;
+    return Object.assign({}, res, { opener: DUKE_REVIVE, openerRaw: DUKE_REVIVE, strategy: DUKE_REVIVE + ' + ' + capitalizeWords(res.core) });
+  };
+
   // icons for the new opener on the site / reports
   if (typeof OPENER_PARTS === 'object' && !OPENER_PARTS[AIR_SNIPE]) OPENER_PARTS[AIR_SNIPE] = [['equip', 'Rocket Backpack'], ['equip', 'Giant Arrow']];
+  if (typeof OPENER_PARTS === 'object') OPENER_PARTS[DUKE_REVIVE] = [['pet', 'Phoenix'], ['equip', 'Electro Fangs'], ['spell', 'Revive']];
   if (typeof OPENER_PARTS === 'object') OPENER_PARTS[KING_CHARGE] = [['equip', 'Blizzard Axe'], ['pet', 'Angry Jelly']];
 })();` };

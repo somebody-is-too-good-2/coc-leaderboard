@@ -825,6 +825,13 @@ function rkcBotStrategy(army, townHall) {
     openerName = 'Backpack Arrow (Air Def Snipe)';
   }
 
+  // Last resort before plain spam: only when no other opener matched.
+  if (openerName === 'Spam Opener') {
+    const d = (army.heroes || []).find(h => h.name === 'Dragon Duke');
+    const revives = [...(army.spells || []), ...(army.ccSpells || [])].reduce((n, s) => (s.name === 'Revive' ? n + (s.count || 0) : n), 0);
+    if (d && d.pet === 'Phoenix' && [d.equip1, d.equip2].includes('Electro Fangs') && revives >= 3) openerName = 'Duke Fang Revive Spam';
+  }
+
   let finalStrategy = mainCore;
   if (isTotemSpam) finalStrategy = `Totem Spam + ${mainCore}`;
   else if (openerName === 'Fireball + Backpack Arrow (Blower)' || openerName === 'Fireball + Backpack Blower') finalStrategy = `${openerName} + ${mainCore}`;

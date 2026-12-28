@@ -336,6 +336,13 @@ function deduceStrategyName(army, townHall) {
   else if (troops.has('Lava Hound') || troops.has('Ice Hound')) mainCore = 'LaLo Precision Dive';
   else if (maxHousingTroop) mainCore = `${maxHousingTroop} Smash`;
 
+  // Last resort before plain spam: only when no other opener matched.
+  if (openerName === 'Spam Opener') {
+    const d = (army.heroes || []).find(h => h.name === 'Dragon Duke');
+    const revives = [...(army.spells || []), ...(army.ccSpells || [])].reduce((n, s) => (s.name === 'Revive' ? n + (s.count || 0) : n), 0);
+    if (d && d.pet === 'Phoenix' && [d.equip1, d.equip2].includes('Electro Fangs') && revives >= 3) openerName = 'Duke Fang Revive Spam';
+  }
+
   let finalStrategy = mainCore;
   if (isTotemSpam) finalStrategy = `Totem Spam + ${mainCore}`;
   else if (openerName === 'Fireball + Backpack Arrow (Blower)' || openerName === 'Fireball + Backpack Blower') finalStrategy = `${openerName} + ${mainCore}`;
@@ -397,6 +404,7 @@ function mainTroops(code, max = 4) { // [[id, count], ...] biggest housing share
 const mainTroopIds = (code, max = 4) => mainTroops(code, max).map(([id]) => id);
 const OPENER_PARTS = {
   'Spam': [['spell', 'Totem']],
+  'Duke Fang Revive Spam': [['pet', 'Phoenix'], ['equip', 'Electro Fangs'], ['spell', 'Revive']],
   'Fireball + Backpack Arrow (Blower)': [['equip', 'Fireball'], ['equip', 'Rocket Backpack'], ['equip', 'Flame Blower'], ['equip', 'Giant Arrow']],
   'Fireball + Backpack Blower': [['equip', 'Fireball'], ['equip', 'Rocket Backpack'], ['equip', 'Flame Blower']],
   'Blower Backpack': [['equip', 'Flame Blower'], ['equip', 'Rocket Backpack'], ['spell', 'Earthquake']],

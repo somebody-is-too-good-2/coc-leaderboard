@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { addDukeReviveOpener } from './apply-duke-revive-fix.mjs';
 
 const [targetArg = '.', sourceArg] = process.argv.slice(2);
 const target = path.resolve(targetArg);
@@ -18,6 +19,7 @@ for (const file of files) {
 if (!downloaded.get('armyids.js').includes('const ARMY_IDS =')) throw new Error('Live armyids.js did not contain the expected ID table');
 
 fs.mkdirSync(source, { recursive: true });
+for (const file of ['stats.js', 'season.js', 'townhall.js']) downloaded.set(file, addDukeReviveOpener(downloaded.get(file), file));
 for (const [file, text] of downloaded) fs.writeFileSync(path.join(source, file), text);
 const copies = {
   '.': ['armyids.js', 'army.js', 'legend.js', 'stats.js'],
