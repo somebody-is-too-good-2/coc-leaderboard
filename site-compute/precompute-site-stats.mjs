@@ -828,39 +828,98 @@ async function wintraders() {
   }
 }
 
+// Overview summary of a window, same shape as the stats.json scanner/archive.mjs writes for a season.
+function seasonSummary(key, agg, dates) {
+  const topPlayers = Object.entries(agg.players || {}).map(([tag, p]) => ({
+    tag: tag.startsWith('#') ? tag : `#${tag}`, name: p.n || tag, attacks: p.na || 0, defenses: p.nd || 0,
+    trophies: (p.a || 0) - (p.d || 0), rank: p.r || 0,
+  })).filter((p) => p.attacks || p.defenses).sort((a, b) => b.trophies - a.trophies).slice(0, 100);
+  const armies = new Map();
+  for (const p of Object.values(agg.players || {})) for (const [ci, v] of Object.entries(p.arm || {})) {
+    const code = agg.codes[+ci]; if (!code) continue;
+    const a = armies.get(code) || { uses: 0, stars: 0, triples: 0, trophies: 0 };
+    a.uses += v[0] || 0; a.stars += v[1] || 0; a.triples += v[2] || 0; a.trophies += v[3] || 0;
+    armies.set(code, a);
+  }
+  return {
+    season: key, days: agg.days.length, lengthDays: agg.lengthDays, from: dates[0], to: dates.at(-1),
+    players: Object.keys(agg.players || {}).length, attacks: agg.G.att, defenses: agg.G.def, trophies: agg.G.aT, defenseTrophies: agg.G.dT,
+    stars: agg.G.astars, topPlayers, armies: [...armies].map(([code, v]) => ({ code, ...v })).sort((a, b) => b.uses - a.uses).slice(0, 10),
+  };
+}
+
 async function season() {
   const anchor = Date.parse('2026-10-05T05:00:00Z'), span = 28 * 86400000, current = Math.floor((Date.now() - anchor) / span);
   const repo = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'somebody-is-too-good-2/coc-leaderboard'}`;
+  const keyOf = (n) => new Date(anchor + n * span).toISOString().slice(0, 10);
+  const eodFile = (d) => path.join(dataDir, 'eod', `${d}.json.gz`);
+  const dayLabel = (d) => String(d).slice(0, 10);
+  // Which season every saved Legend Day belongs to.
+  const seasonOfDate = new Map();
+  const loadDay = async (date) => {
+    const key = keyOf(seasonOfDate.get(date));
+    const local = path.join(dataDir, `archive-s${key}`, 'days', `${date}.json.gz`);
+    const day = exists(local) ? readGz(local) : await fetchRemoteJson(`${repo}/archive-s${key}/days/${date}.json.gz`, true);
+    if (!day) throw new Error(`Could not load archived season battlelog ${date}.`);
+    return day;
+  };
+  // Two real seasons, and two windows built from their saved days: the last 28 Legend Days and every saved day.
+  // /legendstats period "Last 28 days" / "All time" reads leaderboards/last28*.json and leaderboards/all*.json.
+  const sets = { current: { n: current }, previous: { n: current - 1 }, last28: { window: 'last28', last: 28 }, all: { window: 'all' } };
+  // One process per set: a full season nearly fills the heap, so nothing may be carried over from the set before.
+  if (!args.set) {
+    for (const name of Object.keys(sets)) {
+      const child = spawnSync(process.execPath, [...process.execArgv, ...process.argv.slice(1), '--set', name], { stdio: 'inherit' });
+      if (child.status === 0) continue;
+      // A window that fails (e.g. out of memory) must not stop the two real seasons from being published.
+      if (sets[name].window) console.log(`::warning::Season precompute failed for the ${name} window; its last published files are kept.`);
+      else throw new Error(`Season precompute failed for the ${name} season.`);
+    }
+    return;
+  }
+  if (!sets[args.set]) throw new Error('--set must be current, previous, last28 or all');
   for (const n of [current, current - 1]) {
-    const key = new Date(anchor + n * span).toISOString().slice(0, 10), url = `${repo}/archive-s${key}/season.json.gz`;
-    const raw = await fetchRemoteJson(url, true);
-    if (!raw) { console.log(`[precompute:season] missing season ${key}`); continue; }
+    const index = await fetchRemoteJson(`${repo}/archive-s${keyOf(n)}/index.json`);
+    for (const d of index?.days || []) seasonOfDate.set(dayLabel(d), n);
+  }
+  for (const set of [sets[args.set]]) {
+    const isWindow = !!set.window, n = set.n, key = isWindow ? set.window : keyOf(n);
+    let raw;
+    if (!isWindow) {
+      raw = await fetchRemoteJson(`${repo}/archive-s${key}/season.json.gz`, true);
+      if (!raw) { console.log(`[precompute:season] missing season ${key}`); continue; }
+      for (const d of raw.days || []) seasonOfDate.set(dayLabel(d), n); // index.json can lag a day behind
+    } else {
+      const every = [...seasonOfDate.keys()].sort(), dates = set.last ? every.slice(-set.last) : every;
+      if (!dates.length) continue;
+      const { emptySeason, foldDay } = await import('../scanner/Seasonagg.mjs');
+      const start = Date.parse(`${dates[0]}T05:00:00Z`) - 86400000;
+      raw = emptySeason(key, start, Math.round((Date.parse(`${dates.at(-1)}T05:00:00Z`) - start) / 86400000));
+      for (const date of dates) foldDay(raw, date, await loadDay(date), null);
+    }
+    const newestFirst = (raw.days || []).map(dayLabel).sort().reverse().filter((d) => exists(eodFile(d)));
+    // Windows: ranks from the newest day that is at least a week into its season (right after a reset the ranks mean little).
+    const settled = (d) => Math.round((Date.parse(`${d}T05:00:00Z`) - (anchor + seasonOfDate.get(d) * span)) / 86400000) >= 7;
+    const rankDay = (isWindow && newestFirst.find(settled)) || newestFirst[0];
+    if (rankDay) (await import('../scanner/Seasonagg.mjs')).applyRanks(raw, eodRanks(readGz(eodFile(rankDay))), rankDay);
     // A fresh VM per season: the army decoder caches every share code it sees, and two seasons in one VM exhausted the heap.
     const context = makeContext(['armyids.js', 'army.js', 'legend.js', 'season.js']);
     installStrategyLabeler(context);
     installArmyDaySummarizer(context);
     installArmyPerformers(context);
     const S = await call(context, 'computeSeason(__input.agg, () => {}, () => false)', { agg: raw });
-    const eodFile = (d) => path.join(dataDir, 'eod', `${d}.json.gz`);
-    const rankDay = (raw.days || []).map((d) => String(d).slice(0, 10)).sort().reverse().find((d) => exists(eodFile(d)));
-    if (rankDay) (await import('../scanner/Seasonagg.mjs')).applyRanks(raw, eodRanks(readGz(eodFile(rankDay))), rankDay);
-    const archiveBase = `${repo}/archive-s${key}`;
     const archiveDates = (raw.days || []).map((d) => String(d).slice(0, 10)).sort();
     const rankByTag = new Map(Object.entries(raw.players || {}).map(([tag, p]) => [norm(tag), Number(p.r) || 0]));
     const dayRows = [], tripleDays = [], spreadDays = [];
     let armyBandsDay = null; // the newest saved Legend Day on its own ("Most used yesterday")
     for (const date of archiveDates) {
-      const local = path.join(dataDir, `archive-s${key}`, 'days', `${date}.json.gz`);
-      let dayRaw;
-      if (exists(local)) dayRaw = readGz(local);
-      else dayRaw = await fetchRemoteJson(`${archiveBase}/days/${date}.json.gz`, true);
-      if (!dayRaw) throw new Error(`Could not load archived season battlelog ${date}.`);
+      let dayRaw = await loadDay(date);
       dayRows.push(await call(context, '__summarizeArmyDay(__input.date, __input.players)', { date, players: dayRaw.players || {} }));
       tripleDays.push(summarizeTripleDay(dayRaw.players || {}, rankByTag));
       spreadDays.push({ date, ...spreadTripleDay(dayRaw.players) });
       if (date === archiveDates.at(-1)) {
         const { emptySeason, foldDay } = await import('../scanner/Seasonagg.mjs');
-        const oneDay = emptySeason(key, anchor + n * span, 28);
+        const oneDay = emptySeason(key, anchor + seasonOfDate.get(date) * span, 28);
         if (foldDay(oneDay, date, dayRaw, rankByTag)) armyBandsDay = { date, ...computeArmyBands(oneDay, vm.runInContext('infoOf', context)) };
       }
       dayRaw = null;
@@ -886,11 +945,11 @@ async function season() {
     const rankLadder = computeRankLadder(raw);
     const armyBands = computeArmyBands(raw, vm.runInContext('infoOf', context));
     const armyPerformers = await call(context, '__armyPerformers(__input.agg, __input.cfg)', { agg: raw, cfg: { minAttacks: 8, keepPlayers: 50, keepStrategies: 24, keepPerformers: 3, performerMinAttacks: 10, laloBalloons: LALO_MIN_BALLOONS, dragLaloDragons: DRAG_LALO_MIN_DRAGONS,
-      totalDays: raw.days?.length || 0, maxMissedDays: MAX_MISSED_DAYS,
+      totalDays: raw.days?.length || 0, maxMissedDays: Math.max(MAX_MISSED_DAYS, Math.ceil((raw.days?.length || 0) * MAX_MISSED_DAYS / 28)),
       eligible: (S.rows || []).map((r) => [r.tag, r.a, r.dy, r.na, r.s3, r.rank]) } });
     console.log(`[precompute:season] ${key}: heap ${heapMb()} MB after the daily summaries`);
     console.log(`[precompute:season] ${key}: ${dayRows.length} days, ${S.armyTrend.armies.length} armies, ${S.armyTrend.openers.length} openers`);
-    writeGz(`${key}.json.gz`, { schema: 2, kind: 'season', key, computedAt: isoNow(), sourceGeneratedAt: raw.generatedAt || null, S });
+    if (!isWindow) writeGz(`${key}.json.gz`, { schema: 2, kind: 'season', key, computedAt: isoNow(), sourceGeneratedAt: raw.generatedAt || null, S });
     // /legendstats "Lowest avg defense": every player ranked in the latest EOD top 10,000, as [tag, name, rank, lost, defenses, days]
     writeJson(`leaderboards/${key}-defense.json`, {
       key, rankDate: raw.rankDate || null, days: S.agg?.days?.length || 0,
@@ -900,6 +959,7 @@ async function season() {
       schema: 1, kind: 'season-leaderboards', key, season: S.agg?.season || key,
       days: S.agg?.days?.length || 0, lengthDays: S.agg?.lengthDays || 28,
       computedAt: isoNow(), sourceGeneratedAt: raw.generatedAt || null,
+      from: archiveDates[0], to: archiveDates.at(-1),
       leaderboards: seasonLeaderboards(S),
       armyTrend: S.armyTrend,
       equipmentTrend,
@@ -912,6 +972,8 @@ async function season() {
       armyBands,
       armyBandsDay,
     });
+    // The windows have no archive branch, so their overview summary (same shape as archive-s<key>/stats.json) is written here.
+    if (isWindow) writeJson(`leaderboards/${key}-stats.json`, seasonSummary(key, raw, archiveDates));
 
   }
 }
