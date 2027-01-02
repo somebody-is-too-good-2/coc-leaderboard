@@ -1,0 +1,207 @@
+{
+ "schema": 2,
+ "layout": {
+  "width": 1920,
+  "height": 1080
+ },
+ "date": "2026-12-17",
+ "archiveDate": "2026-12-18",
+ "players": 11522,
+ "attacks": 90291,
+ "defenses": 90211,
+ "perfectDays": 68,
+ "zeroStarDefenses": 201,
+ "tripleRate": 0.38370380215082345,
+ "shielded": 0,
+ "records": [
+  {
+   "label": "MOST NET GAIN",
+   "value": "+136",
+   "name": "RDX",
+   "tag": "9VCR9CU0",
+   "tied": 0
+  },
+  {
+   "label": "FASTEST TRIPLE",
+   "value": "1:08",
+   "name": "™️Vô♦️Tình™️",
+   "tag": "Q2UPUCPRQ",
+   "tied": 0
+  },
+  {
+   "label": "BEST DEFENSE",
+   "value": "−147",
+   "name": "Manu❤️Romy",
+   "tag": "8CV0VC9YP",
+   "tied": 0
+  },
+  {
+   "label": "MOST 0★ DEFENSES",
+   "value": "2×0★",
+   "name": "desireking^",
+   "tag": "8Y228Y9R8",
+   "tied": 0
+  },
+  {
+   "label": "LOWEST OFFENSE",
+   "value": "+120",
+   "name": "Minty",
+   "tag": "YQYQ8YYCP",
+   "tied": 0
+  },
+  {
+   "label": "GOLDEN HOUR",
+   "value": "02:00 UTC"
+  }
+ ],
+ "trending": [
+  {
+   "label": "Pekka Titan Smash",
+   "code": "h0p9e14_32-1p3e39_48-2p7e4_19-7p4e59_60i3x64d1x2-1x70u2x1-1x6-1x23-2x58-1x135-2x197-1x203-5x204s2x5-4x98-1x120",
+   "usage": 18.21,
+   "deltaPts": 6.39,
+   "tripleRate": 46.8,
+   "attacks": 16421
+  },
+  {
+   "label": "King Charge (Blizzard Axe) + LaLo",
+   "code": "h0p11e51_63-2m1p17e5_4-6p16e49_43-7p4e56_60i1x188-1x5-1x63-1x76d1x9-3x5u15x199-2x1-1x23-1x76-4x63s3x11-5x35-1x10-2x120",
+   "usage": 7.81,
+   "deltaPts": 5.11,
+   "tripleRate": 49.9,
+   "attacks": 7042
+  },
+  {
+   "label": "Ice Block Revenge Deck + Pekka Titan Smash",
+   "code": "h0p8e8_14-1p9e39_48-2p7e4_19-7p4e59_60i1x1-1x15-1x58-2x123d2x98u1x1-3x4-1x28-1x58-1x97-2x109-1x188-2x195-5x204s1x5-1x9-1x17-2x98-2x109-2x120",
+   "usage": 12.43,
+   "deltaPts": 2.9,
+   "tripleRate": 38.8,
+   "attacks": 11211
+  }
+ ],
+ "squads": {
+  "anyUsage": 73.32,
+  "anyTripleRate": 41.5,
+  "noSquadTripleRate": 29.9,
+  "top": [
+   {
+    "id": 203,
+    "name": "Healer Squad",
+    "usage": 36.45,
+    "deltaPts": 9.1,
+    "tripleRate": 42.5,
+    "attacks": 32882
+   },
+   {
+    "id": 204,
+    "name": "P.E.K.K.A Titan Squad",
+    "usage": 35.19,
+    "deltaPts": 9.99,
+    "tripleRate": 43.2,
+    "attacks": 31744
+   },
+   {
+    "id": 199,
+    "name": "Balloon Squad",
+    "usage": 25.39,
+    "deltaPts": -1.16,
+    "tripleRate": 43.7,
+    "attacks": 22901
+   },
+   {
+    "id": 200,
+    "name": "Golem Witch Squad",
+    "usage": 22.55,
+    "deltaPts": 8.77,
+    "tripleRate": 43,
+    "attacks": 20343
+   },
+   {
+    "id": 197,
+    "name": "Wall Breaker Squad",
+    "usage": 19.05,
+    "deltaPts": 3.65,
+    "tripleRate": 41,
+    "attacks": 17185
+   }
+  ]
+ },
+ "equipment": [
+  {
+   "name": "Action Figure",
+   "hero": "Archer Queen",
+   "usage": 85.96,
+   "deltaPts": -2.61,
+   "tripleRate": 37.47,
+   "attacks": 77536
+  },
+  {
+   "name": "Eternal Tome",
+   "hero": "Grand Warden",
+   "usage": 80.42,
+   "deltaPts": 1.72,
+   "tripleRate": 39.23,
+   "attacks": 72540
+  },
+  {
+   "name": "Revenge Deck",
+   "hero": "Dragon Duke",
+   "usage": 73.71,
+   "deltaPts": 3.75,
+   "tripleRate": 38.56,
+   "attacks": 66489
+  },
+  {
+   "name": "Blizzard Axe",
+   "hero": "Barbarian King",
+   "usage": 71.88,
+   "deltaPts": 24.08,
+   "tripleRate": 39.59,
+   "attacks": 64832
+  },
+  {
+   "name": "Electro Fangs",
+   "hero": "Dragon Duke",
+   "usage": 70.74,
+   "deltaPts": 8.05,
+   "tripleRate": 39.68,
+   "attacks": 63803
+  },
+  {
+   "name": "Heroic Torch",
+   "hero": "Grand Warden",
+   "usage": 61.14,
+   "deltaPts": 5.58,
+   "tripleRate": 37.43,
+   "attacks": 55148
+  }
+ ],
+ "army": {
+  "name": "Backpack Arrow Combo + Hog Rider Smash",
+  "players": 51,
+  "attacks": 394,
+  "tripleRate": 0.48984771573604063,
+  "avgStars": 2.3477157360406093,
+  "code": "h1p9e48_17-2p7e4_34-4p10e40_50-7p4e59_53i2x24-2x56d1x9-1x70-1x120u1x97-1x82-2x10-4x1-2x195-6x201-1x135s2x1-3x5-3x10-1x120"
+ },
+ "mostUsed": {
+  "name": "Pekka Titan Smash",
+  "players": 3705,
+  "share": 0.3254281949934124
+ },
+ "extrasReady": true,
+ "meta": {
+  "schema": 2,
+  "archiveDate": "2026-12-18",
+  "archiveFinal": true,
+  "sourceGeneratedAt": 1797626642547,
+  "extras": true,
+  "renderedAt": "2026-12-19T05:06:17+00:00",
+  "png": "2026-12-18.png",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "schema": 2,
+ "layout": {
+  "width": 1920,
+  "height": 1080
+ },
+ "date": "2026-12-26",
+ "archiveDate": "2026-12-27",
+ "players": 12224,
+ "attacks": 94308,
+ "defenses": 94325,
+ "perfectDays": 77,
+ "zeroStarDefenses": 200,
+ "tripleRate": 0.3840077193875387,
+ "shielded": 2964,
+ "records": [
+  {
+   "label": "MOST NET GAIN",
+   "value": "+139",
+   "name": "荼蘼 永恒",
+   "tag": "QQYGVPY0C",
+   "tied": 0
+  },
+  {
+   "label": "FASTEST TRIPLE",
+   "value": "1:09",
+   "name": "Amar Aj",
+   "tag": "8GJYPJ0UV",
+   "tied": 0
+  },
+  {
+   "label": "BEST DEFENSE",
+   "value": "−144",
+   "name": "무휼",
+   "tag": "JLVLCQUL",
+   "tied": 0
+  },
+  {
+   "label": "MOST 0★ DEFENSES",
+   "value": "2×0★",
+   "name": "karabayram",
+   "tag": "2JPCL0JJU",
+   "tied": 0
+  },
+  {
+   "label": "BIGGEST CLIMBER",
+   "value": "▲ 4,765",
+   "name": "Jinuman",
+   "tag": "UVL9QU9U",
+   "tied": 0
+  },
+  {
+   "label": "GIANT KILLER",
+   "value": "+669",
+   "name": "柒・Dhruv メ",
+   "tag": "J88CPU2Y",
+   "tied": 0
+  },
+  {
+   "label": "LOWEST OFFENSE",
+   "value": "+13",
+   "name": "The Boss Raider",
+   "tag": "QQLQJPPGC",
+   "tied": 0
+  },
+  {
+   "label": "GOLDEN HOUR",
+   "value": "02:00 UTC"
+  }
+ ],
+ "trending": [
+  {
+   "label": "Pekka Titan Smash",
+   "code": "h0p9e14_32-1p3e39_48-2p7e4_19-7p4e59_60i3x64d1x2-1x70u2x1-1x6-1x23-2x58-1x135-2x197-1x203-5x204s2x5-4x98-1x120",
+   "usage": 27.05,
+   "deltaPts": 3.73,
+   "tripleRate": 41.7,
+   "attacks": 25487
+  },
+  {
+   "label": "Queen Charge + Pekka Titan Smash",
+   "code": "h0p8e14_32-1p11e16_48-2p7e4_19-7p4e59_60i1x57-2x109d1x53-1x98u1x0-4x1-1x6-1x10-2x28-1x58-1x97-1x188-1x203-5x204s2x2-3x5-1x9-2x35-1x120",
+   "usage": 4.77,
+   "deltaPts": 0.77,
+   "tripleRate": 38.3,
+   "attacks": 4499
+  },
+  {
+   "label": "King Charge (Blizzard Axe) + LaLo",
+   "code": "h0p11e51_63-1p9e17_48-2m1p16e4_5-7p4e53_52i1x188-2x17d1x5-1x70-1x9u22x199s11x11",
+   "usage": 12.9,
+   "deltaPts": 0.71,
+   "tripleRate": 46.5,
+   "attacks": 12153
+  }
+ ],
+ "squads": {
+  "anyUsage": 84.66,
+  "anyTripleRate": 40.1,
+  "noSquadTripleRate": 29.2,
+  "top": [
+   {
+    "id": 203,
+    "name": "Healer Squad",
+    "usage": 51.63,
+    "deltaPts": 6.21,
+    "tripleRate": 39,
+    "attacks": 48651
+   },
+   {
+    "id": 204,
+    "name": "P.E.K.K.A Titan Squad",
+    "usage": 49.24,
+    "deltaPts": 5.27,
+    "tripleRate": 39.1,
+    "attacks": 46407
+   },
+   {
+    "id": 200,
+    "name": "Golem Witch Squad",
+    "usage": 30.69,
+    "deltaPts": 3.34,
+    "tripleRate": 38.6,
+    "attacks": 28924
+   },
+   {
+    "id": 197,
+    "name": "Wall Breaker Squad",
+    "usage": 27.65,
+    "deltaPts": 4.72,
+    "tripleRate": 39.6,
+    "attacks": 26055
+   },
+   {
+    "id": 199,
+    "name": "Balloon Squad",
+    "usage": 22.97,
+    "deltaPts": -1.06,
+    "tripleRate": 44.4,
+    "attacks": 21648
+   }
+  ]
+ },
+ "equipment": [
+  {
+   "name": "Blizzard Axe",
+   "hero": "Barbarian King",
+   "usage": 86.97,
+   "deltaPts": 4.35,
+   "tripleRate": 38.68,
+   "attacks": 81962
+  },
+  {
+   "name": "Action Figure",
+   "hero": "Archer Queen",
+   "usage": 82.59,
+   "deltaPts": -0.51,
+   "tripleRate": 37.19,
+   "attacks": 77827
+  },
+  {
+   "name": "Eternal Tome",
+   "hero": "Grand Warden",
+   "usage": 82.08,
+   "deltaPts": 1.23,
+   "tripleRate": 38.9,
+   "attacks": 77353
+  },
+  {
+   "name": "Revenge Deck",
+   "hero": "Dragon Duke",
+   "usage": 78.85,
+   "deltaPts": 1.73,
+   "tripleRate": 37.88,
+   "attacks": 74303
+  },
+  {
+   "name": "Electro Fangs",
+   "hero": "Dragon Duke",
+   "usage": 75.36,
+   "deltaPts": 2.68,
+   "tripleRate": 38.47,
+   "attacks": 71016
+  },
+  {
+   "name": "Heroic Torch",
+   "hero": "Grand Warden",
+   "usage": 64.88,
+   "deltaPts": 1.38,
+   "tripleRate": 36.24,
+   "attacks": 61138
+  }
+ ],
+ "army": {
+  "name": "LaLo",
+  "players": 2624,
+  "attacks": 20405,
+  "tripleRate": 0.451114922813036,
+  "avgStars": 2.3300661602548396,
+  "code": "h0p11e51_63-2m1p16e4_5-4p4e6_13-6p17e35_43i1x5-1x63-1x76d1x10-1x9-1x70u1x76-3x63-1x23-1x12-1x10-2x0-4x1-1x2-15x199-1x188s2x5-2x11-4x35-3x120"
+ },
+ "mostUsed": {
+  "name": "Pekka Titan Smash",
+  "players": 5853,
+  "share": 0.49189007479620134
+ },
+ "extrasReady": true,
+ "meta": {
+  "schema": 2,
+  "archiveDate": "2026-12-27",
+  "archiveFinal": true,
+  "sourceGeneratedAt": 1798348925065,
+  "extras": true,
+  "renderedAt": "2026-12-28T05:05:45+00:00",
+  "png": "2026-12-27.png",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}

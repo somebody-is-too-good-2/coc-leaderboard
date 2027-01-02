@@ -1,0 +1,221 @@
+{
+ "schema": 2,
+ "layout": {
+  "width": 1920,
+  "height": 1080
+ },
+ "date": "2026-12-27",
+ "archiveDate": "2026-12-28",
+ "players": 12230,
+ "attacks": 93357,
+ "defenses": 93374,
+ "perfectDays": 66,
+ "zeroStarDefenses": 239,
+ "tripleRate": 0.3843418276079994,
+ "shielded": 2957,
+ "records": [
+  {
+   "label": "MOST NET GAIN",
+   "value": "+135",
+   "name": "[2S3] Gwigwi ✨",
+   "tag": "Y02Q8JPL",
+   "tied": 0
+  },
+  {
+   "label": "FASTEST TRIPLE",
+   "value": "1:07",
+   "name": "⚫️BigBingo⚫️",
+   "tag": "PVYQQG2LJ",
+   "tied": 0
+  },
+  {
+   "label": "BEST DEFENSE",
+   "value": "−132",
+   "name": "Spipolsi",
+   "tag": "LCL0L8Q99",
+   "tied": 0
+  },
+  {
+   "label": "MOST 0★ DEFENSES",
+   "value": "2×0★",
+   "name": "⚡ＢＬＡＣＫＢＵＲＮＥ⚡",
+   "tag": "VQPRPUUR",
+   "tied": 0
+  },
+  {
+   "label": "BIGGEST CLIMBER",
+   "value": "▲ 11,728",
+   "name": "BlueStar",
+   "tag": "GYYUQQC8Q",
+   "tied": 0
+  },
+  {
+   "label": "GIANT KILLER",
+   "value": "+1,190",
+   "name": "black hero",
+   "tag": "Q08GVGP2G",
+   "tied": 0
+  },
+  {
+   "label": "LOWEST OFFENSE",
+   "value": "+31",
+   "name": "『LOF』♣️ DR.M",
+   "tag": "LUCG9JP8C",
+   "tied": 0
+  },
+  {
+   "label": "GOLDEN HOUR",
+   "value": "05:00 UTC"
+  }
+ ],
+ "trending": [
+  {
+   "label": "Duke Fang Revive Spam + Pekka Titan Smash",
+   "code": "h0p9e14_32-1p3e39_48-2p7e4_19-7p4e59_60i3x64d1x2-1x70u2x1-1x6-1x23-2x58-1x135-2x197-1x203-5x204s2x5-4x98-1x120",
+   "usage": 26.1,
+   "deltaPts": 3.55,
+   "tripleRate": 39.2,
+   "attacks": 24341
+  },
+  {
+   "label": "Queen Charge + Pekka Titan Smash",
+   "code": "h0p8e14_32-1p11e16_48-2p7e4_19-7p4e59_60i1x57-2x109d1x53-1x98u1x0-4x1-1x6-1x10-2x28-1x58-1x97-1x188-1x203-5x204s2x2-3x5-1x9-2x35-1x120",
+   "usage": 4.67,
+   "deltaPts": 0.44,
+   "tripleRate": 36.6,
+   "attacks": 4358
+  },
+  {
+   "label": "King Charge (Blizzard Axe) + LaLo",
+   "code": "h0p11e51_63-1p9e17_48-2m1p16e4_5-7p4e53_52i1x188-2x17d1x5-1x70-1x9u22x199s11x11",
+   "usage": 12.92,
+   "deltaPts": 0.37,
+   "tripleRate": 46,
+   "attacks": 12049
+  }
+ ],
+ "squads": {
+  "anyUsage": 85.14,
+  "anyTripleRate": 40.1,
+  "noSquadTripleRate": 29.1,
+  "top": [
+   {
+    "id": 203,
+    "name": "Healer Squad",
+    "usage": 52.44,
+    "deltaPts": 5.14,
+    "tripleRate": 39.1,
+    "attacks": 48919
+   },
+   {
+    "id": 204,
+    "name": "P.E.K.K.A Titan Squad",
+    "usage": 49.68,
+    "deltaPts": 3.97,
+    "tripleRate": 38.9,
+    "attacks": 46338
+   },
+   {
+    "id": 200,
+    "name": "Golem Witch Squad",
+    "usage": 31.36,
+    "deltaPts": 2.96,
+    "tripleRate": 38.9,
+    "attacks": 29255
+   },
+   {
+    "id": 197,
+    "name": "Wall Breaker Squad",
+    "usage": 28.58,
+    "deltaPts": 4.48,
+    "tripleRate": 39.4,
+    "attacks": 26655
+   },
+   {
+    "id": 199,
+    "name": "Balloon Squad",
+    "usage": 22.69,
+    "deltaPts": -1.01,
+    "tripleRate": 44.2,
+    "attacks": 21161
+   }
+  ]
+ },
+ "equipment": [
+  {
+   "name": "Blizzard Axe",
+   "hero": "Barbarian King",
+   "usage": 87.31,
+   "deltaPts": 3.17,
+   "tripleRate": 38.78,
+   "attacks": 81441
+  },
+  {
+   "name": "Action Figure",
+   "hero": "Archer Queen",
+   "usage": 82.62,
+   "deltaPts": -0.28,
+   "tripleRate": 37.3,
+   "attacks": 77067
+  },
+  {
+   "name": "Eternal Tome",
+   "hero": "Grand Warden",
+   "usage": 81.86,
+   "deltaPts": 0.74,
+   "tripleRate": 38.87,
+   "attacks": 76359
+  },
+  {
+   "name": "Revenge Deck",
+   "hero": "Dragon Duke",
+   "usage": 78.95,
+   "deltaPts": 1.17,
+   "tripleRate": 37.87,
+   "attacks": 73644
+  },
+  {
+   "name": "Electro Fangs",
+   "hero": "Dragon Duke",
+   "usage": 75.66,
+   "deltaPts": 2.25,
+   "tripleRate": 38.44,
+   "attacks": 70578
+  },
+  {
+   "name": "Heroic Torch",
+   "hero": "Grand Warden",
+   "usage": 64.55,
+   "deltaPts": 0.53,
+   "tripleRate": 36.21,
+   "attacks": 60212
+  }
+ ],
+ "army": {
+  "name": "Queen Charge + Queen Charge Hybrid",
+  "players": 119,
+  "attacks": 906,
+  "tripleRate": 0.49337748344370863,
+  "avgStars": 2.4083885209713025,
+  "code": "h0p9e32_63-1p11e16_48-2p7e4_34-4p8e40_50i1x75-12x11d2x9-1x1u1x97-1x58-1x23-1x12-2x28-1x82-3x5-2x55-4x1-2x195-1x197-1x201-2x202-1x203s2x2-2x5-2x35-1x70-1x120"
+ },
+ "mostUsed": {
+  "name": "Duke Fang Revive Spam + Pekka Titan Smash",
+  "players": 5859,
+  "share": 0.4945555836920739
+ },
+ "extrasReady": true,
+ "meta": {
+  "schema": 2,
+  "archiveDate": "2026-12-28",
+  "archiveFinal": true,
+  "sourceGeneratedAt": 1798435283948,
+  "extras": true,
+  "renderedAt": "2026-12-29T05:06:03+00:00",
+  "png": "2026-12-28.png",
+  "size": [
+   1920,
+   1080
+  ]
+ }
+}
